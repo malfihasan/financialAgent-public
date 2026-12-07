@@ -273,7 +273,9 @@ Re-run the wizard at any time with `finagent --reconfigure`.
 ## Adding Bank Statements
 
 1. Download a CSV or supported tabular text statement export from your bank.
-   PDF statements are not supported.
+   Bank of America checking, savings, and credit card PDFs, and American
+   Express and Chase credit card PDFs, are also supported. Other bank PDFs,
+   including Chase checking and savings, are not supported.
 2. Choose **Import bank statements** from FinAgent's terminal menu to open the
    dashboard Import page, then select the bank/account and upload the file.
    Advanced users can instead rename it and drop it in the matching folder:
@@ -285,6 +287,9 @@ Re-run the wizard at any time with `finagent --reconfigure`.
 | Chase | `chase_2026_0429.csv` | `statements/CHASE/CheckingAC/` or `/CreditAC/` |
 | Citi | `citi_2026_3978.csv` | `statements/CITI/CheckingAC/` or `/CreditAC/` |
 | US Bank | `usbank_2026_1111.csv` | `statements/USBANK/CheckingAC/` or `/CreditAC/` |
+
+Apple Card, Capital One, and Wells Fargo CSVs can also be added through the
+Import page.
 
 > **Tip** — Use `finagent --orgs boa --month 2026-06` to process just one bank
 > for one month while testing.

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1110" viewBox="0 0 1920 1110" role="img" aria-labelledby="title desc"><title id="title">How FinAgent Works</title><desc id="desc">Download statements and import tabular files or supported PDFs locally. Prepare transactions, categorize with rules first, then optionally use merchant lookup and AI for uncategorized transactions. Optional internet services receive relevant lookup or prompt data. Local Ollama has no API cost. Review results and retain corrections. Walmart beta receipt processing is shown separately.</desc><defs><marker id="tealArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10z" fill="#08786D"/></marker><marker id="orangeArrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11z" fill="#9A4C12"/></marker></defs>
+<rect x="0" y="0" width="1920" height="1110" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="60" y="69" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="750" fill="#173047" text-anchor="start">How FinAgent Works</text>
+<text x="62" y="105" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="400" fill="#455B6E" text-anchor="start">From downloaded statements to a personal finance dashboard</text>
+<g transform="translate(65,151) scale(1.8333333333333333)" fill="none" stroke="#9A4C12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g>
+<text x="125" y="166" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#9A4C12" text-anchor="start">Optional online services</text>
+<text x="125" y="199" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#455B6E" text-anchor="start">Internet access required</text>
+<rect x="868" y="130" width="434" height="108" rx="17" fill="#FFF4E5" stroke="#E3B788" stroke-width="2"/>
+<text x="887" y="163" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#9A4C12" text-anchor="start">OpenStreetMap</text>
+<text x="887" y="193" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#173047" text-anchor="start">Free online lookup</text>
+<path d="M 1080 149 V 219" fill="none" stroke="#E3B788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="163" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#9A4C12" text-anchor="start">Google Places</text>
+<text x="1096" y="193" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#173047" text-anchor="start">May charge</text>
+<rect x="1320" y="130" width="260" height="108" rx="17" fill="#FFF4E5" stroke="#E3B788" stroke-width="2"/>
+<g transform="translate(1523,143) scale(1.625)" fill="none" stroke="#9A4C12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19h13a4 4 0 0 0 0-8h-1a6 6 0 0 0-11-3 5.5 5.5 0 0 0-1 11z"/></g>
+<text x="1338" y="160" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#9A4C12" text-anchor="start">Cloud AI</text>
+<text x="1338" y="190" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="500" fill="#173047" text-anchor="start">Claude / OpenRouter</text>
+<text x="1338" y="218" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#173047" text-anchor="start">May charge</text>
+<rect x="40" y="309" width="1840" height="594" rx="24" fill="#F2FAF8" stroke="#08786D" stroke-width="3"/>
+<g transform="translate(62,325) scale(1.5833333333333333)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></g>
+<text x="112" y="353" font-family="Inter, Arial, sans-serif" font-size="33" font-weight="750" fill="#08786D" text-anchor="start">Your computer</text>
+<text x="408" y="351" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" fill="#455B6E" text-anchor="start">Rules first. Location and AI can be turned off.</text>
+<path d="M1093 391 V238" fill="none" stroke="#9A4C12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#orangeArrow)"/>
+<path d="M1394 391 V238" fill="none" stroke="#9A4C12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#orangeArrow)"/>
+<rect x="929" y="254" width="328" height="41" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="1093" y="282" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="650" fill="#9A4C12" text-anchor="middle">Lookup data sent if enabled</text>
+<rect x="1264" y="254" width="260" height="41" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="1394" y="282" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="650" fill="#9A4C12" text-anchor="middle">Prompt data sent if enabled</text>
+<path d="M321 511 H358" fill="none" stroke="#08786D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<path d="M622 511 H659" fill="none" stroke="#08786D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<path d="M923 511 H960" fill="none" stroke="#08786D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<path d="M1224 511 H1261" fill="none" stroke="#08786D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<path d="M1525 511 H1562" fill="none" stroke="#08786D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<path d="M792 633 V684" fill="none" stroke="#08786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1093 633 V684" fill="none" stroke="#08786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M792 684 H1695 V637" fill="none" stroke="#08786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<text x="1390" y="672" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#08786D" text-anchor="middle">Already categorized → results</text>
+<rect x="64" y="389" width="252" height="244" rx="18" fill="#FFFFFF" stroke="#A6D6CD" stroke-width="2.5"/>
+<circle cx="92" cy="418" r="17" fill="#08786D"/>
+<text x="92" y="426" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<g transform="translate(254,404) scale(1.8333333333333333)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13H6z"/><path d="M15 3v6h5M9 13h8M9 17h8"/></g>
+<text x="82" y="477" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">Import</text>
+<text x="82" y="507" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">statements</text>
+<text x="82" y="541" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#455B6E" text-anchor="start">Download bank file</text>
+<text x="82" y="569" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#455B6E" text-anchor="start">CSV / text / PDFs</text>
+<text x="82" y="597" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#455B6E" text-anchor="start">No bank login or link</text>
+<rect x="365" y="389" width="252" height="244" rx="18" fill="#FFFFFF" stroke="#A6D6CD" stroke-width="2.5"/>
+<circle cx="393" cy="418" r="17" fill="#08786D"/>
+<text x="393" y="426" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<g transform="translate(555,404) scale(1.8333333333333333)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></g>
+<text x="383" y="477" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">Prepare</text>
+<text x="383" y="507" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">transactions</text>
+<text x="383" y="541" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Standardize data</text>
+<text x="383" y="569" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">from different banks</text>
+<rect x="666" y="389" width="252" height="244" rx="18" fill="#FFFFFF" stroke="#A6D6CD" stroke-width="2.5"/>
+<circle cx="694" cy="418" r="17" fill="#08786D"/>
+<text x="694" y="426" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<g transform="translate(856,404) scale(1.8333333333333333)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 2 2 4-4M12 6h8M4 13l2 2 4-4M12 13h8M4 20l2 2 4-4M12 20h8"/></g>
+<text x="684" y="477" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">Rule Engine</text>
+<text x="684" y="521" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#455B6E" text-anchor="start">Editable rules</text>
+<text x="684" y="550" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#455B6E" text-anchor="start">categorize known</text>
+<text x="684" y="579" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400" fill="#455B6E" text-anchor="start">transactions first</text>
+<rect x="967" y="389" width="252" height="244" rx="18" fill="#FFFFFF" stroke="#A6D6CD" stroke-width="2.5"/>
+<circle cx="995" cy="418" r="17" fill="#08786D"/>
+<text x="995" y="426" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<g transform="translate(1157,404) scale(1.8333333333333333)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></g>
+<text x="1020" y="425" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="750" fill="#08786D" text-anchor="start">OPTIONAL</text>
+<text x="985" y="477" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">Location Engine</text>
+<text x="985" y="521" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Only uncategorized</text>
+<text x="985" y="549" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Identify merchants</text>
+<text x="985" y="610" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="650" fill="#08786D" text-anchor="start">Can be disabled</text>
+<rect x="1268" y="389" width="252" height="244" rx="18" fill="#FFFFFF" stroke="#A6D6CD" stroke-width="2.5"/>
+<circle cx="1296" cy="418" r="17" fill="#08786D"/>
+<text x="1296" y="426" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<g transform="translate(1458,404) scale(1.8333333333333333)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6zM20 2v4M18 4h4"/></g>
+<text x="1321" y="425" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="750" fill="#08786D" text-anchor="start">OPTIONAL</text>
+<text x="1286" y="477" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">AI Engine</text>
+<text x="1286" y="521" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Only uncategorized</text>
+<text x="1286" y="549" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Suggest categories</text>
+<rect x="1282" y="574" width="224" height="47" rx="9" fill="#D9F1EC" stroke="none" stroke-width="1"/>
+<text x="1292" y="594" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="750" fill="#08786D" text-anchor="start">Local Ollama</text>
+<text x="1292" y="613" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#173047" text-anchor="start">No API cost</text>
+<rect x="1569" y="389" width="252" height="244" rx="18" fill="#FFFFFF" stroke="#08786D" stroke-width="2.5"/>
+<circle cx="1597" cy="418" r="17" fill="#08786D"/>
+<text x="1597" y="426" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<g transform="translate(1759,404) scale(1.8333333333333333)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M6 16v-4M12 16V8M18 16v-6"/></g>
+<text x="1587" y="477" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">Results &amp;</text>
+<text x="1587" y="507" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">dashboard</text>
+<text x="1587" y="541" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#455B6E" text-anchor="start">Local transactions</text>
+<text x="1587" y="566" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#455B6E" text-anchor="start">Categories &amp; budgets</text>
+<text x="1587" y="591" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#455B6E" text-anchor="start">Summaries and trends</text>
+<text x="1587" y="616" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400" fill="#455B6E" text-anchor="start">Review &amp; correct</text>
+<g transform="translate(66,653) scale(1.4166666666666667)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></g>
+<text x="112" y="676" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="650" fill="#173047" text-anchor="start">Your category edits are kept on later runs.</text>
+<text x="66" y="712" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Some transactions may still be uncategorized.</text>
+<rect x="64" y="747" width="1792" height="130" rx="18" fill="#FFFFFF" stroke="#A6D6CD" stroke-width="2"/>
+<g transform="translate(83,767) scale(1.875)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM8 9h8M8 13h8M8 17h4"/></g>
+<text x="140" y="784" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="750" fill="#173047" text-anchor="start">Receipt processing</text>
+<text x="140" y="816" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" fill="#08786D" text-anchor="start">Walmart beta</text>
+<text x="140" y="848" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" fill="#455B6E" text-anchor="start">Separate local workflow</text>
+<rect x="545" y="766" width="310" height="91" rx="12" fill="#F2FAF8" stroke="#A6D6CD" stroke-width="1.5"/>
+<text x="564" y="803" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#173047" text-anchor="start">Import receipt PDF</text>
+<text x="564" y="833" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Walmart receipt</text>
+<rect x="910" y="766" width="360" height="91" rx="12" fill="#F2FAF8" stroke="#A6D6CD" stroke-width="1.5"/>
+<text x="929" y="803" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#173047" text-anchor="start">Match bank transaction</text>
+<text x="929" y="833" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Link to the purchase</text>
+<rect x="1325" y="766" width="506" height="91" rx="12" fill="#F2FAF8" stroke="#A6D6CD" stroke-width="1.5"/>
+<text x="1344" y="803" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#173047" text-anchor="start">Review categorized items</text>
+<text x="1344" y="833" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">In the dashboard</text>
+<path d="M862 812 H900" fill="none" stroke="#08786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<path d="M1277 812 H1315" fill="none" stroke="#08786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tealArrow)"/>
+<text x="62" y="944" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="750" fill="#173047" text-anchor="start">Privacy &amp; cost</text>
+<rect x="64" y="962" width="576" height="115" rx="15" fill="#FFFFFF" stroke="#DCE5EB" stroke-width="2"/>
+<g transform="translate(82,982) scale(1.875)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></g>
+<text x="141" y="997" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="750" fill="#08786D" text-anchor="start">Local by default</text>
+<text x="141" y="1028" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Files and results stay in folders</text>
+<text x="141" y="1055" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">you control.</text>
+<rect x="667" y="962" width="576" height="115" rx="15" fill="#FFFFFF" stroke="#DCE5EB" stroke-width="2"/>
+<g transform="translate(685,982) scale(1.875)" fill="none" stroke="#9A4C12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g>
+<text x="744" y="997" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="750" fill="#9A4C12" text-anchor="start">External services are optional</text>
+<text x="744" y="1028" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">Provider privacy terms apply</text>
+<text x="744" y="1055" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">when used.</text>
+<rect x="1270" y="962" width="576" height="115" rx="15" fill="#FFFFFF" stroke="#DCE5EB" stroke-width="2"/>
+<g transform="translate(1288,982) scale(1.875)" fill="none" stroke="#08786D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 14h5"/></g>
+<text x="1347" y="997" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="750" fill="#08786D" text-anchor="start">Free for personal use</text>
+<text x="1347" y="1028" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">No paid API required; optional</text>
+<text x="1347" y="1055" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#455B6E" text-anchor="start">cloud services may charge.</text>
+</svg>

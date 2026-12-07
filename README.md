@@ -24,7 +24,7 @@ control on your computer.
 ## ✨ What It Does
 
 - 🏦 Imports and normalizes statement files from Bank of America, American Express,
-  Chase, Citi, and U.S. Bank.
+  Apple Card, Capital One, Chase, Citi, U.S. Bank, and Wells Fargo.
 - 🧠 Categorizes transactions with editable rules, optional merchant/location lookup,
   and optional Ollama, Claude, or OpenRouter assistance.
 - 🗂️ Maintains one persistent transaction master while preserving categories edited
@@ -38,6 +38,13 @@ control on your computer.
   "Beginning balance as of" line, with its own scoped refresh run.
 - 🗄️ Exports and restores local Recovery Data, and protects full reset with typed confirmation.
 - 💻 Runs with a guided setup and statement-import workflow on macOS, Linux, and Windows.
+
+## How FinAgent Works
+
+[![FinAgent architecture: from statement import through rules, optional lookup and AI, to the dashboard](assets/how-finagent-works.svg)](assets/how-finagent-works.svg)
+
+Select the diagram to view it at full size. Some bank PDFs are supported; see
+the [installation guide](INSTALL.md#adding-bank-statements) for details.
 
 ## 🔑 Before You Process: Two Optional Accuracy Boosters
 
@@ -334,15 +341,7 @@ processing. FinAgent reads the receipt, links it to the matching bank transactio
 Real Walmart receipts (in-store or walmart.com order pages saved as PDF) work the
 same way. Receipt reading runs locally on your machine.
 
-### Changelog — 2.0.x (upcoming)
-
-- **Walmart item-wise automation (Beta):** import receipt PDFs, link purchases
-  to bank transactions, and review item-level categories on the dashboard.
-- **Cleaner Import page:** imported receipt details and linked transactions
-  are grouped under toggles. Counts, run controls, and attention alerts remain
-  visible; starting a run expands the details for review.
-- **Unchanged workflow:** receipt import, matching, categorization, corrections,
-  and deletion continue to work as before.
+See the [changelog](CHANGELOG.md) for recent release highlights.
 
 Application source remains private. Public app releases are distributed as
 packaged binaries and Docker images; this repository contains documentation,
@@ -351,8 +350,9 @@ sample data, and the read-only demo.
 ## 📁 Adding Bank Statements
 
 1. On your bank's export page, download a **CSV** or supported tabular text
-   statement. **Do not download a PDF** — FinAgent needs transaction rows, and
-   PDF statements are not supported.
+   statement. Bank of America checking, savings, and credit card PDFs, and
+   American Express and Chase credit card PDFs, are also supported. Other bank
+   PDFs, including Chase checking and savings, are not supported.
 2. Launch FinAgent and choose **Import bank statements** in the terminal menu.
    This opens the dashboard **Import** page, where you select the bank/account
    and upload the file. The old desktop import window is no longer used.
@@ -366,6 +366,9 @@ Advanced users can instead rename the file and place it manually:
 | Chase | `chase_2026_0429.csv` | `statements/CHASE/CheckingAC/` or `/CreditAC/` |
 | Citi | `citi_2026_3978.csv` | `statements/CITI/CheckingAC/` or `/CreditAC/` |
 | US Bank | `usbank_2026_1111.csv` | `statements/USBANK/CheckingAC/` or `/CreditAC/` |
+
+Apple Card, Capital One, and Wells Fargo CSVs can also be added through the
+Import page.
 
 > **Tip** — Use `finagent --orgs boa --month 2026-06` to process just one bank
 > for one month while testing.
