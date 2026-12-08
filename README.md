@@ -20,11 +20,12 @@
 [Try the interactive demo](https://malfihasan.github.io/financialAgent-public/demo/)
 
 The tour and read-only demo use synthetic sample data. The demo includes
-interactive Overview and Monthly screens and illustrative Budget, Transactions,
-and Net worth previews. Overview and Monthly include category charts, a table,
-and expandable spending, account, and categorization details. The previews use
-separate sample figures; editing, statement import, processing, categorization,
-rules, and settings are available in the full app, not the online demo.
+the app's Overview, Monthly, Transactions, and Net worth screens. Overview and
+Monthly include category charts, a table, and expandable spending, account, and
+categorization details; Transactions can be searched and filtered; Net worth
+shows sample checking, savings, and retirement balances. Editing, budgets,
+statement import, processing, categorization, rules, and settings are available
+in the full app, not the online demo.
 
 <div align="center">
 
