@@ -6,10 +6,6 @@
 
 **FinAgent turns downloaded bank statements into a private, local dashboard for your spending, budgets, and financial trends.**
 
-[![FinAgent dashboard with synthetic sample data](assets/dashboard-preview.png)](https://malfihasan.github.io/financialAgent-public/demo/)
-
-[![Try the interactive demo](assets/interactive-demo-button.svg)](https://malfihasan.github.io/financialAgent-public/demo/)
-
 [![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge)](https://github.com/malfihasan/financialAgent-public/releases/latest/download/FinAgent-Windows-x64.exe)
 [![Download for macOS](https://img.shields.io/badge/Download-macOS-555555?style=for-the-badge)](https://github.com/malfihasan/financialAgent-public/releases/latest/download/FinAgent-macOS.dmg)
 [![Download for Linux](https://img.shields.io/badge/Download-Linux-F5792A?style=for-the-badge)](https://github.com/malfihasan/financialAgent-public/releases/latest)
@@ -50,6 +46,11 @@ control on your computer.
   "Beginning balance as of" line, with its own scoped refresh run.
 - 🗄️ Exports and restores local Recovery Data, and protects full reset with typed confirmation.
 - 💻 Runs with a guided setup and statement-import workflow on macOS, Linux, and Windows.
+
+[![FinAgent dashboard with synthetic sample data](assets/dashboard-preview.png)](https://malfihasan.github.io/financialAgent-public/demo/)
+
+[![Try the interactive demo](assets/interactive-demo-button.svg)](https://malfihasan.github.io/financialAgent-public/demo/)
+
 
 **[▶ Watch the 15-second dashboard tour](assets/dashboard-tour.mp4)**
 
