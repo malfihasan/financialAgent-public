@@ -4,7 +4,29 @@
 
 # FinAgent
 
-**🔐 Privacy-first personal finance automation, local by default.**
+**FinAgent turns downloaded bank statements into a private, local dashboard for your spending, budgets, and financial trends.**
+
+[![FinAgent dashboard with synthetic sample data](assets/dashboard-preview.png)](https://malfihasan.github.io/financialAgent-public/demo/)
+
+[![Try the interactive demo](assets/interactive-demo-button.svg)](https://malfihasan.github.io/financialAgent-public/demo/)
+
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge)](https://github.com/malfihasan/financialAgent-public/releases/latest/download/FinAgent-Windows-x64.exe)
+[![Download for macOS](https://img.shields.io/badge/Download-macOS-555555?style=for-the-badge)](https://github.com/malfihasan/financialAgent-public/releases/latest/download/FinAgent-macOS.dmg)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux-F5792A?style=for-the-badge)](https://github.com/malfihasan/financialAgent-public/releases/latest)
+
+</div>
+
+**[▶ Watch the 15-second dashboard tour](assets/dashboard-tour.mp4)** ·
+[Try the interactive demo](https://malfihasan.github.io/financialAgent-public/demo/)
+
+The tour and read-only demo use synthetic sample data. The demo includes
+interactive Overview and Monthly screens and illustrative Budget, Transactions,
+and Net worth previews. Overview and Monthly include category charts, a table,
+and expandable spending, account, and categorization details. The previews use
+separate sample figures; editing, statement import, processing, categorization,
+rules, and settings are available in the full app, not the online demo.
+
+<div align="center">
 
 [![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.3.3-brightgreen?style=flat-square)](https://github.com/malfihasan/financialAgent-public/releases/latest)
 [![License: Personal Use](https://img.shields.io/badge/license-Personal%20Use-blue?style=flat-square)](LICENSE)
@@ -45,67 +67,6 @@ control on your computer.
 
 Select the diagram to view it at full size. Some bank PDFs are supported; see
 the [installation guide](INSTALL.md#adding-bank-statements) for details.
-
-## 🔑 Before You Process: Two Optional Accuracy Boosters
-
-FinAgent is designed to make everyday transaction categorization accurate and
-low-maintenance. Its built-in rules and free options work without paid API
-keys, but the following services can improve results when statement
-descriptions are unclear.
-
-### 1. Claude API: stronger AI categorization
-
-Claude is a hosted AI option for transactions that FinAgent's rules and
-Location Engine could not resolve. It generally provides more capable
-categorization than a small local model, requires an Anthropic API key, and is
-billed by Anthropic based on usage. FinAgent adds no fee and reports an
-estimated output-token cost after processing; Anthropic's billing page remains
-the source of truth.
-
-A paid API is **not required**. You can instead use Ollama locally at no API
-cost, choose a complimentary or paid OpenRouter model, or disable the AI Engine.
-The default Ollama model can run on many modern laptops, including Apple silicon,
-although performance and accuracy depend on the machine and model.
-
-### 2. Google Places API: richer merchant location matches
-
-FinAgent uses free OpenStreetMap lookup by default and does not require a key.
-Google Places can provide broader business coverage for difficult merchant
-descriptions, giving the later categorization stages better evidence. It
-requires a Google Cloud project with billing enabled. The recommended
-**Place API combined flow** checks OpenStreetMap first and calls Google only
-when the free lookup has no useful result; accepted matches are cached locally
-to reduce repeat requests.
-
-Google sets its own pricing, quotas, and credits, so usage cannot be guaranteed
-to cost nothing. FinAgent adds no markup and lets you choose the free,
-combined, or direct Google workflow.
-
-<p align="center">
-   <a href="https://malfihasan.github.io/financialAgent-public/docs/ai-engine/#set-up-claude"><img src="assets/claude-api-setup-button.svg" alt="How to set up a Claude API key" width="310"></a>
-   &nbsp;&nbsp;
-   <a href="https://malfihasan.github.io/financialAgent-public/docs/location-engine/#create-and-protect-an-api-key"><img src="assets/google-places-api-setup-button.svg" alt="How to set up a Google Places API key" width="310"></a>
-</p>
-
-<p align="center"><strong>In one line:</strong> Google Places helps identify the merchant; Claude helps categorize what remains.</p>
-
-> **Why use both?** Together, richer location evidence and capable AI can make
-> categorization more accurate and reduce manual cleanup. They remain optional:
-> rules, free OpenStreetMap lookup, and local Ollama processing provide a
-> no-API-cost path, while cloud-provider pricing and the final setup choice stay
-> entirely under your control.
-
-## Dashboard Preview
-
-<p align="center">
-   <a href="https://malfihasan.github.io/financialAgent-public/demo/"><img src="assets/interactive-demo-button.svg" alt="Try the interactive FinAgent UI demo" width="620"></a>
-</p>
-
-This read-only preview uses synthetic sample transactions and demonstrates the
-Overview and Monthly screens only. The full FinAgent app includes additional
-features such as transaction editing, budgets, statement import, processing,
-categorization, rules, and settings; those features are not active in the online
-demo. No personal financial data is used.
 
 ## 📚 Documentation
 
@@ -346,6 +307,55 @@ See the [changelog](CHANGELOG.md) for recent release highlights.
 Application source remains private. Public app releases are distributed as
 packaged binaries and Docker images; this repository contains documentation,
 sample data, and the read-only demo.
+
+## 🔑 Before You Process: Two Optional Accuracy Boosters
+
+FinAgent is designed to make everyday transaction categorization accurate and
+low-maintenance. Its built-in rules and free options work without paid API
+keys, but the following services can improve results when statement
+descriptions are unclear.
+
+### 1. Claude API: stronger AI categorization
+
+Claude is a hosted AI option for transactions that FinAgent's rules and
+Location Engine could not resolve. It generally provides more capable
+categorization than a small local model, requires an Anthropic API key, and is
+billed by Anthropic based on usage. FinAgent adds no fee and reports an
+estimated output-token cost after processing; Anthropic's billing page remains
+the source of truth.
+
+A paid API is **not required**. You can instead use Ollama locally at no API
+cost, choose a complimentary or paid OpenRouter model, or disable the AI Engine.
+The default Ollama model can run on many modern laptops, including Apple silicon,
+although performance and accuracy depend on the machine and model.
+
+### 2. Google Places API: richer merchant location matches
+
+FinAgent uses free OpenStreetMap lookup by default and does not require a key.
+Google Places can provide broader business coverage for difficult merchant
+descriptions, giving the later categorization stages better evidence. It
+requires a Google Cloud project with billing enabled. The recommended
+**Place API combined flow** checks OpenStreetMap first and calls Google only
+when the free lookup has no useful result; accepted matches are cached locally
+to reduce repeat requests.
+
+Google sets its own pricing, quotas, and credits, so usage cannot be guaranteed
+to cost nothing. FinAgent adds no markup and lets you choose the free,
+combined, or direct Google workflow.
+
+<p align="center">
+   <a href="https://malfihasan.github.io/financialAgent-public/docs/ai-engine/#set-up-claude"><img src="assets/claude-api-setup-button.svg" alt="How to set up a Claude API key" width="310"></a>
+   &nbsp;&nbsp;
+   <a href="https://malfihasan.github.io/financialAgent-public/docs/location-engine/#create-and-protect-an-api-key"><img src="assets/google-places-api-setup-button.svg" alt="How to set up a Google Places API key" width="310"></a>
+</p>
+
+<p align="center"><strong>In one line:</strong> Google Places helps identify the merchant; Claude helps categorize what remains.</p>
+
+> **Why use both?** Together, richer location evidence and capable AI can make
+> categorization more accurate and reduce manual cleanup. They remain optional:
+> rules, free OpenStreetMap lookup, and local Ollama processing provide a
+> no-API-cost path, while cloud-provider pricing and the final setup choice stay
+> entirely under your control.
 
 ## 📁 Adding Bank Statements
 

@@ -1,0 +1,88 @@
+[data-demo-hidden] {
+  display: none !important;
+}
+
+.card[data-demo-chart="pie"] > :not(.card-head):not(.demo-pie),
+.card[data-demo-chart="table"] > :not(.card-head):not(.demo-pie) {
+  display: none !important;
+}
+
+.demo-chart-tab {
+  width: auto;
+  min-width: 35px;
+  padding: 5px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.demo-pie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.demo-pie-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+}
+
+.demo-pie-legend {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.demo-pie-legend span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+.demo-monthly-accordion {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+  padding: 18px 20px;
+  color: var(--text);
+  text-align: left;
+  background: var(--card);
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.demo-monthly-accordion strong,
+.demo-monthly-accordion small {
+  display: block;
+}
+
+.demo-monthly-accordion small {
+  margin-top: 4px;
+  color: var(--text-faint);
+}
+
+.demo-monthly-accordion .demo-chevron {
+  font-size: 20px;
+  transition: transform .2s;
+}
+
+.demo-monthly-accordion[aria-expanded="true"] .demo-chevron {
+  transform: rotate(180deg);
+}
+
+.demo-monthly-breakdown {
+  display: block !important;
+}
+
+.demo-monthly-breakdown > .card {
+  margin-bottom: 12px;
+}
