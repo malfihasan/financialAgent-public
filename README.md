@@ -16,17 +16,6 @@
 
 </div>
 
-**[▶ Watch the 15-second dashboard tour](assets/dashboard-tour.mp4)** ·
-[Try the interactive demo](https://malfihasan.github.io/financialAgent-public/demo/)
-
-The tour and read-only demo use synthetic sample data. The demo includes
-the app's Overview, Monthly, Transactions, and Net worth screens. Overview and
-Monthly include category charts, a table, and expandable spending, account, and
-categorization details; Transactions can be searched and filtered; Net worth
-shows sample checking, savings, and retirement balances. Editing, budgets,
-statement import, processing, categorization, rules, and settings are available
-in the full app, not the online demo.
-
 <div align="center">
 
 [![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.3.3-brightgreen?style=flat-square)](https://github.com/malfihasan/financialAgent-public/releases/latest)
@@ -61,6 +50,16 @@ control on your computer.
   "Beginning balance as of" line, with its own scoped refresh run.
 - 🗄️ Exports and restores local Recovery Data, and protects full reset with typed confirmation.
 - 💻 Runs with a guided setup and statement-import workflow on macOS, Linux, and Windows.
+
+**[▶ Watch the 15-second dashboard tour](assets/dashboard-tour.mp4)**
+
+The tour and read-only demo use synthetic sample data. The demo includes
+the app's Overview, Monthly, Transactions, and Net worth screens. Overview and
+Monthly include category charts, a table, and expandable spending, account, and
+categorization details; Transactions can be searched and filtered; Net worth
+shows sample checking, savings, and retirement balances. Editing, budgets,
+statement import, processing, categorization, rules, and settings are available
+in the full app, not the online demo.
 
 ## How FinAgent Works
 
