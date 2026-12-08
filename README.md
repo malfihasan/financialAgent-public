@@ -47,10 +47,13 @@ control on your computer.
 - 🗄️ Exports and restores local Recovery Data, and protects full reset with typed confirmation.
 - 💻 Runs with a guided setup and statement-import workflow on macOS, Linux, and Windows.
 
+<div align="center">
+
 [![FinAgent dashboard with synthetic sample data](assets/dashboard-preview.png)](https://malfihasan.github.io/financialAgent-public/demo/)
 
 [![Try the interactive demo](assets/interactive-demo-button.svg)](https://malfihasan.github.io/financialAgent-public/demo/)
 
+</div>
 
 **[▶ Watch the 15-second dashboard tour](assets/dashboard-tour.mp4)**
 
