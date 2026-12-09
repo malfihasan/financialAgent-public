@@ -47,50 +47,21 @@ jobs:
           echo "private_repo=${PRIVATE_REPO}" >> "$GITHUB_OUTPUT"
           echo "Publishing v${VERSION} from ${PRIVATE_REPO}"
 
-      - name: Update public release metadata
+      # Only the reviewed public block of the approved private release notes is
+      # copied; the detailed private changelog never leaves the private repo.
+      - name: Build public release notes
         env:
+          SOURCE_GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
           VERSION: ${{ steps.vars.outputs.version }}
+          PRIVATE_REPO: ${{ steps.vars.outputs.private_repo }}
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import os
-          import re
-          from pathlib import Path
+          python3 .github/scripts/release_assets.py public-notes \
+            --source-repo "$PRIVATE_REPO" --tag "v${VERSION}" --output release-notes.md
 
-          readme_path = Path("README.md")
-          version = os.environ["VERSION"]
-
-          # Release asset filenames are permanent/generic (FinAgent-macOS.dmg,
-          # etc.) — the git tag is the version, so nothing else in README.md
-          # or INSTALL.md ever needs per-release rewriting. Only this badge does.
-          badge = (
-              f"[![Latest Release](https://img.shields.io/badge/Latest%20Release-v{version}-brightgreen?style=flat-square)]"
-              "(https://github.com/malfihasan/financialAgent-public/releases/latest)"
-          )
-          readme_text = readme_path.read_text(encoding="utf-8")
-          badge_pattern = re.compile(
-              r"^\[!\[Latest Release\]\([^\n]+\)\]"
-              r"\(https://github\.com/malfihasan/financialAgent-public/releases/latest\)$",
-              re.MULTILINE,
-          )
-          readme_text, count = badge_pattern.subn(badge, readme_text, count=1)
-          if count != 1:
-              raise SystemExit("Could not find README Latest Release badge line")
-
-          readme_path.write_text(readme_text, encoding="utf-8")
-          PY
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet README.md; then
-            git add README.md
-            git commit -m "docs: update release badge for v${VERSION}"
-            git push
-          else
-            echo "Release metadata already up to date."
-          fi
-
-      - name: Mirror assets one at a time and publish the complete release
+      # Leaves a complete DRAFT public release. Publishing it manually fires
+      # release-published.yml, which updates the README badge and CHANGELOG.md.
+      - name: Mirror assets one at a time into a draft public release
         env:
           SOURCE_GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
           GH_TOKEN: ${{ github.token }}
@@ -100,17 +71,4 @@ jobs:
           set -euo pipefail
           python3 .github/scripts/release_assets.py mirror \
             --source-repo "$PRIVATE_REPO" --target-repo "$GITHUB_REPOSITORY" \
-            --tag "v${VERSION}" --notes-file INSTALL.md
-
-      - name: Keep only the 3 most recent releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
-            --json tagName,createdAt,isDraft \
-            --jq 'map(select(.isDraft | not)) | sort_by(.createdAt) | reverse | .[3:] | .[].tagName' \
-          | while read -r tag; do
-              echo "Deleting old release $tag"
-              gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
-            done
+            --tag "v${VERSION}" --notes-file release-notes.md

@@ -1,0 +1,82 @@
+name: Update Public Release Metadata
+
+# Runs when a reviewed draft release is published manually on GitHub.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-metadata
+  cancel-in-progress: false
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update README badge and CHANGELOG.md
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          printf '%s' "$RELEASE_BODY" > "$RUNNER_TEMP/release-body.md"
+          python3 .github/scripts/release_assets.py changelog \
+            --tag "v${VERSION}" --body-file "$RUNNER_TEMP/release-body.md" --changelog CHANGELOG.md
+
+          VERSION="$VERSION" python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          readme_path = Path("README.md")
+          version = os.environ["VERSION"]
+
+          # Release asset filenames are permanent/generic (FinAgent-macOS.dmg,
+          # etc.) — the git tag is the version, so only this badge needs rewriting.
+          badge = (
+              f"[![Latest Release](https://img.shields.io/badge/Latest%20Release-v{version}-brightgreen?style=flat-square)]"
+              "(https://github.com/malfihasan/financialAgent-public/releases/latest)"
+          )
+          readme_text = readme_path.read_text(encoding="utf-8")
+          badge_pattern = re.compile(
+              r"^\[!\[Latest Release\]\([^\n]+\)\]"
+              r"\(https://github\.com/malfihasan/financialAgent-public/releases/latest\)$",
+              re.MULTILINE,
+          )
+          readme_text, count = badge_pattern.subn(badge, readme_text, count=1)
+          if count != 1:
+              raise SystemExit("Could not find README Latest Release badge line")
+          readme_path.write_text(readme_text, encoding="utf-8")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md CHANGELOG.md; then
+            git add README.md CHANGELOG.md
+            git commit -m "docs: release notes and badge for v${VERSION}"
+            git push
+          else
+            echo "Release metadata already up to date."
+          fi
+
+      - name: Keep only the 3 most recent releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
+            --json tagName,createdAt,isDraft \
+            --jq 'map(select(.isDraft | not)) | sort_by(.createdAt) | reverse | .[3:] | .[].tagName' \
+          | while read -r tag; do
+              echo "Deleting old release $tag"
+              gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+            done

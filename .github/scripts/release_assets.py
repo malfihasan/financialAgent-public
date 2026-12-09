@@ -24,6 +24,8 @@ NATIVE_ASSETS = {
     "FinAgent-Linux-arm64.tar.gz",
 }
 HELPERS = {"docker_up.sh", "docker-compose.yml", "load_docker_release.sh"}
+PUBLIC_MARKERS = ("<!-- finagent-public-notes:start -->", "<!-- finagent-public-notes:end -->")
+CHANGELOG_MARKERS = ("<!-- finagent-changelog:start -->", "<!-- finagent-changelog:end -->")
 
 
 def gh(*args: str, env: dict[str, str] | None = None) -> str:
@@ -191,21 +193,28 @@ def mirror(source_repo: str, target_repo: str, tag: str, notes: str) -> None:
     pages = json.loads(gh("api", "--paginate", "--slurp", f"repos/{target_repo}/releases"))
     existing = next((item for page in pages for item in page if item["tag_name"] == tag), None)
     if existing:
-        if not existing["draft"]:
+        expected_sizes = {name: asset["size"] for name, asset in source_assets.items()}
+        expected_sizes.update({path.name: path.stat().st_size for path in helpers})
+        try:
             public, public_checksums = verify_release(target_repo, tag)
-            expected_sizes = {name: asset["size"] for name, asset in source_assets.items()}
-            expected_sizes.update({path.name: path.stat().st_size for path in helpers})
             actual_sizes = {asset["name"]: asset["size"] for asset in public["assets"]
                             if asset["name"].startswith("FinAgent-") or asset["name"] in HELPERS}
-            if expected_sizes != actual_sizes or checksums != public_checksums:
+            complete = expected_sizes == actual_sizes and checksums == public_checksums
+        except ValueError:
+            complete = False
+        if not existing["draft"]:
+            if not complete:
                 raise ValueError(f"{tag} is already public with different assets; use a new version")
             print(f"{tag} is already published and complete")
+            return
+        gh("release", "edit", tag, "--repo", target_repo, "--notes-file", notes)
+        if complete:
+            print(f"{tag} draft is already complete; refreshed its release notes")
             return
         for asset in existing["assets"]:
             name = asset["name"]
             if name.startswith("FinAgent-") or name in HELPERS:
                 gh("release", "delete-asset", tag, name, "--repo", target_repo, "--yes")
-        gh("release", "edit", tag, "--repo", target_repo, "--notes-file", notes)
     else:
         gh("release", "create", tag, "--repo", target_repo, "--draft",
            "--title", f"FinAgent {tag}", "--notes-file", notes)
@@ -230,7 +239,42 @@ def mirror(source_repo: str, target_repo: str, tag: str, notes: str) -> None:
     for path in helpers:
         gh("release", "upload", tag, str(path), "--repo", target_repo, "--clobber")
     verify_release(target_repo, tag)
-    gh("release", "edit", tag, "--repo", target_repo, "--draft=false", "--latest")
+    print(f"{tag} is complete as a public draft; publish it manually after review")
+
+
+def marked_block(text: str, markers: tuple[str, str], keep_markers: bool = False) -> str:
+    start, end = markers
+    begin, finish = text.find(start), text.find(end)
+    if begin < 0 or finish < begin:
+        raise ValueError(f"Release notes are missing the {start} … {end} block")
+    if keep_markers:
+        return text[begin:finish + len(end)].strip()
+    block = text[begin + len(start):finish].strip()
+    if not block:
+        raise ValueError(f"Release notes block {start} is empty")
+    return block
+
+
+def write_public_notes(source_repo: str, tag: str, output: str) -> None:
+    """Copy only the reviewed public block from the approved private release notes."""
+    source_env = dict(os.environ, GH_TOKEN=os.environ["SOURCE_GH_TOKEN"])
+    body = gh("release", "view", tag, "--repo", source_repo, "--json", "body",
+              "--jq", ".body", env=source_env)
+    public = marked_block(body.replace("\r\n", "\n"), PUBLIC_MARKERS, keep_markers=True)
+    marked_block(public, CHANGELOG_MARKERS)
+    Path(output).write_text(public + "\n", encoding="utf-8")
+
+
+def prepend_changelog(changelog: str, tag: str, body: str) -> bool:
+    path = Path(changelog)
+    text = path.read_text(encoding="utf-8") if path.is_file() else "# Changelog\n"
+    if re.search(rf"^##\s+{re.escape(tag)}\s*$", text, re.MULTILINE):
+        return False
+    section = f"## {tag}\n\n{marked_block(body.replace(chr(13), ''), CHANGELOG_MARKERS)}\n\n"
+    title = re.match(r"^# .*\n+", text)
+    split = title.end() if title else 0
+    path.write_text(text[:split] + section + text[split:], encoding="utf-8")
+    return True
 
 
 def main() -> None:
@@ -249,14 +293,32 @@ def main() -> None:
     copy.add_argument("--target-repo", required=True)
     copy.add_argument("--tag", required=True)
     copy.add_argument("--notes-file", required=True)
+    notes = commands.add_parser("public-notes")
+    notes.add_argument("--source-repo", required=True)
+    notes.add_argument("--tag", required=True)
+    notes.add_argument("--output", required=True)
+    log = commands.add_parser("changelog")
+    log.add_argument("--tag", required=True)
+    log.add_argument("--body-file", required=True)
+    log.add_argument("--changelog", default="CHANGELOG.md")
     args = parser.parse_args()
     if args.command == "upload-docker":
         upload_docker(args.repo, args.tag, args.arch, args.images)
     elif args.command == "verify":
         verify_release(args.repo, args.tag)
         print("All platform assets and Docker manifests are complete")
-    else:
+    elif args.command == "mirror":
         mirror(args.source_repo, args.target_repo, args.tag, args.notes_file)
+    elif args.command == "public-notes":
+        write_public_notes(args.source_repo, args.tag, args.output)
+    else:
+        body = Path(args.body_file).read_text(encoding="utf-8")
+        try:
+            changed = prepend_changelog(args.changelog, args.tag, body)
+        except ValueError as error:
+            print(f"::warning::{args.changelog} not updated: {error}")
+            return
+        print(f"{'Added' if changed else 'Already present:'} {args.tag} in {args.changelog}")
 
 
 if __name__ == "__main__":
