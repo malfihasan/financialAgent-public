@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3.4
+
+Changes since v1.3.3:
+
+- Enable an optional family account, assign transactions or bank accounts to
+  family members, and explore income, spending, savings, and trends by member
+  on the new Family page. Assignments are preserved across processing runs.
+- Import Merrill / Bank of America 401(k) statement PDFs or holdings CSVs for
+  retirement and investment accounts. Balances appear on Net worth as
+  off-budget accounts without creating income or spending transactions.
+
 ## v1.3.3
 
 Changes since the previous public release, v1.3.1:
