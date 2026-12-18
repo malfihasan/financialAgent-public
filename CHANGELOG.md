@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3.5
+
+### Fixed
+
+- Apple Card imports now keep purchases in the correct statement period even when their clearing date differs from the transaction date.
+- Wells Fargo account activity imports now accept both the headerless CSV layout and exports that include a header row.
+
+### Changed
+
+- The Family navigation tab now appears after Net worth in the dashboard.
+
 ## v1.3.4
 
 Changes since v1.3.3:

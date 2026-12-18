@@ -15,7 +15,7 @@
 
 <div align="center">
 
-[![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.3.4-2EA44F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/malfihasan/financialAgent-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest%20Release-v1.3.5-brightgreen?style=flat-square)](https://github.com/malfihasan/financialAgent-public/releases/latest)
 [![License: Personal Use](https://img.shields.io/badge/License-Personal%20Use-1F6FEB?style=for-the-badge&logo=readthedocs&logoColor=white)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-6E7781?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDNoMjBhMSAxIDAgMCAxIDEgMXYxMmExIDEgMCAwIDEtMSAxaC03djJoM3YySDZ2LTJoM3YtMkgyYTEgMSAwIDAgMS0xLTFWNGExIDEgMCAwIDEgMS0xem0xIDJ2MTBoMThWNXoiLz48L3N2Zz4=)](https://github.com/malfihasan/financialAgent-public/releases/latest)
 
