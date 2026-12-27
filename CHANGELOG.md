@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.3.7
+
+### Added
+
+- Partial merge for Recovery Data: add the bank and investment statements in an exported ZIP to a profile that already has data.
+- Capital One credit-card PDF statements, including co-branded cards such as the Kohl's Rewards Visa.
+- Robinhood** activity imports under **Investments & crypto: Holdings are rebuilt from buys, sells, transfers and dividend share counts, valued at the latest trade price, plus net cash.
+- Robinhood monthly statement PDFs: The printed Portfolio Value becomes the account balance, checked to the cent, and newer activity CSVs are applied on top of it.
+- Coinbase PDF statements import alongside CSVs.
+- Live stock prices: Fills in missing or outdated prices of Robinhood stocks from Yahoo Finance for the end of the processing range.
+- Crypto holdings show Realized value.
+- Walmart.com order invoices are read directly from the PDF, with full product names, quantities, savings, shipping, and tax.
+- Plus 5 smaller improvements.
+
+### Changed
+
+- Spending rings replace every pie and donut chart.
+- Net worth keeps the total, dates shown, and Bank of America checkpoint refresh with its status in one summary card.
+- Net worth follows the last processing date range. Balances outside it are no longer counted; the page names the accounts it leaves out.
+- Coins whose purchases are missing from the imported statements no longer show a made-up average cost or gain.
+- Import now has one set of steps for everything.
+- Investment account cards have View source files in their three-dot menu, like bank accounts, to view, open, or remove each imported file.
+- The "receipts imported" note moved from the Process page header to the Import page's Run processing strip.
+- Transactions filters for categories, types, budget scope, how categorized, accounts, and family members are now multi-select, with Select all, per-value Only, search for long lists.
+
+### Fixed
+
+- Renaming an account on Import now shows the new name on Transactions right away; previously the original filename label kept appearing even after processing.
+- Chase PDF statements import again: summary totals come only from ACCOUNT SUMMARY, amounts like are read, and Amazon order-number lines no longer end up in descriptions.
+
 ## v1.3.6
 
 ### Added
