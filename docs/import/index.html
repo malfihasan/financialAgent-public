@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -570,10 +623,138 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#import-investments-and-crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Import investments and crypto
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fidelity-stocks-retirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fidelity stocks &amp; retirement
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fidelity stocks &amp; retirement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#emergency-fund-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Emergency fund accounts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merrill-401k-ira-stock-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Merrill 401(k), IRA &amp; stock accounts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robinhood-stocks-ira" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robinhood stocks &amp; IRA
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Robinhood stocks &amp; IRA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#monthly-statement-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Monthly statement PDF
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activity-report-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Activity report CSV
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coinbase-crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coinbase crypto
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#import-a-statement" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Import a statement
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Import a statement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fix-a-last-four-mismatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fix a last-four mismatch
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pdf-statements-bank-of-america-american-express-chase-and-capital-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PDF statements (Bank of America, American Express, Chase and Capital One)
       </span>
     </span>
   </a>
@@ -585,6 +766,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Account status
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viewing-saved-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Viewing saved source files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rename-or-delete-an-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rename or delete an account
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assign-an-account-to-a-family-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assign an account to a family member
       </span>
     </span>
   </a>
@@ -618,6 +832,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         What FinAgent stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statements-from-another-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Statements from another profile
       </span>
     </span>
   </a>
@@ -727,6 +952,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -735,6 +1014,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -896,7 +1202,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1106,10 +1412,138 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#import-investments-and-crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Import investments and crypto
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fidelity-stocks-retirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fidelity stocks &amp; retirement
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fidelity stocks &amp; retirement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#emergency-fund-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Emergency fund accounts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merrill-401k-ira-stock-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Merrill 401(k), IRA &amp; stock accounts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robinhood-stocks-ira" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robinhood stocks &amp; IRA
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Robinhood stocks &amp; IRA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#monthly-statement-pdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Monthly statement PDF
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activity-report-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Activity report CSV
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coinbase-crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coinbase crypto
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#import-a-statement" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Import a statement
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Import a statement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fix-a-last-four-mismatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fix a last-four mismatch
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pdf-statements-bank-of-america-american-express-chase-and-capital-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PDF statements (Bank of America, American Express, Chase and Capital One)
       </span>
     </span>
   </a>
@@ -1121,6 +1555,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Account status
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#viewing-saved-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Viewing saved source files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rename-or-delete-an-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rename or delete an account
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assign-an-account-to-a-family-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assign an account to a family member
       </span>
     </span>
   </a>
@@ -1154,6 +1621,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         What FinAgent stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statements-from-another-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Statements from another profile
       </span>
     </span>
   </a>
@@ -1213,14 +1691,20 @@
 <p>Import brings downloaded bank statements into FinAgent's statements folder. It
 does not process or categorize them yet; it validates the form, gives the file
 a consistent name, and places it in the correct bank/account folder for the
-next run.</p>
+next run. Fidelity positions, Merrill statements, Robinhood activity, and
+Coinbase crypto statements use the same import steps, but they are off-budget
+balances: they appear on Net worth without processing, as long as they are dated
+inside your <a href="../assets/#dates-shown">last processing range</a>.</p>
 <p>Before importing, complete <a href="../settings/">Settings</a>. New users reach Import
 automatically after selecting <strong>Complete setup</strong>.</p>
 <div class="admonition warning">
-<p class="admonition-title">Use transaction exports, not PDFs</p>
+<p class="admonition-title">Prefer transaction exports</p>
 <p>Download <strong>CSV</strong>, <strong>comma-separated</strong>, or a supported tabular text export
-from your bank. PDF statements are visual documents and are not supported.
-Bank of America checking <code>.txt</code> exports are converted automatically.</p>
+from your bank. Bank of America checking <code>.txt</code> exports are converted
+automatically. Bank of America PDF e-statements, plus American Express,
+Chase, and Capital One credit-card PDF e-statements, are also accepted (see
+<a href="#pdf-statements-bank-of-america-american-express-chase-and-capital-one">PDF statements</a>).
+Other banks' PDFs and Chase or Capital One checking/savings PDFs are not supported.</p>
 </div>
 <h2 id="supported-institutions">Supported institutions<a class="headerlink" href="#supported-institutions" title="Permanent link">&para;</a></h2>
 <table>
@@ -1257,22 +1741,392 @@ Bank of America checking <code>.txt</code> exports are converted automatically.<
 <td>Checking, Credit</td>
 <td><code>USBANK/CheckingAC</code> or <code>USBANK/CreditAC</code></td>
 </tr>
+<tr>
+<td>Apple Card</td>
+<td>Credit</td>
+<td><code>APPLE/CreditAC</code></td>
+</tr>
+<tr>
+<td>Capital One (including co-branded cards such as Kohl's)</td>
+<td>360 Checking / Savings, Credit (CSV or credit-card PDF)</td>
+<td><code>CAPITALONE/CheckingAC</code> or <code>CAPITALONE/CreditAC</code></td>
+</tr>
+<tr>
+<td>Wells Fargo</td>
+<td>Checking / Savings, Credit</td>
+<td><code>WELLSFARGO/CheckingAC</code> or <code>WELLSFARGO/CreditAC</code></td>
+</tr>
+<tr>
+<td>Fidelity</td>
+<td>Brokerage/stocks, IRA, 401(k) positions</td>
+<td><code>FIDELITY/Positions</code></td>
+</tr>
+<tr>
+<td>Merrill / Bank of America retirement</td>
+<td>401(k) statement PDF, or holdings CSV for 401(k), IRA, brokerage, other retirement, HSA</td>
+<td><code>MERRILL/Statements</code></td>
+</tr>
+<tr>
+<td>Robinhood</td>
+<td>Monthly statement PDF, or account activity CSV, for an individual/brokerage or IRA account</td>
+<td><code>ROBINHOOD/Statements</code> or <code>ROBINHOOD/Activity</code></td>
+</tr>
+<tr>
+<td>Coinbase</td>
+<td>Crypto transaction statements (All accounts, PDF or CSV)</td>
+<td><code>COINBASE/Statements</code> or <code>COINBASE/Activity</code></td>
+</tr>
 </tbody>
 </table>
+<p>Where to download each new bank's CSV:</p>
+<ul>
+<li><strong>Apple Card</strong> — in Wallet (or card.apple.com), open a monthly statement and
+  choose <strong>Export Transactions</strong> as CSV. Purchases are positive and payments
+  negative in that file; FinAgent flips them to its usual sign (spending
+  negative). Apple's export covers its period by <strong>Clearing Date</strong>, so a
+  purchase made just before the period that cleared inside it is kept.</li>
+<li><strong>Capital One</strong> — <strong>View Transactions → Download Transactions</strong> as CSV. The
+  credit card file has separate <code>Debit</code>/<code>Credit</code> columns; the 360 Checking /
+  Savings file has a <code>Transaction Type</code> (Debit/Credit) column and a running
+  <code>Balance</code>, which feeds Net worth like Bank of America's running balance.
+  Capital One co-branded cards (for example <strong>Kohl's Rewards Visa</strong>, managed at
+  Kohls.capitalone.com) download the same card CSV and are imported as a
+  Capital One <strong>Credit Card</strong>. Monthly credit-card PDF statements are accepted
+  too (see <a href="#pdf-statements-bank-of-america-american-express-chase-and-capital-one">PDF statements</a>).</li>
+<li><strong>Wells Fargo</strong> — <strong>Download Account Activity → Comma Delimited</strong>. FinAgent
+  reads both layouts Wells Fargo produces: the file with a header row
+  (<code>DATE, DESCRIPTION, AMOUNT, CHECK #, STATUS</code>) and the older headerless file
+  (<code>Date, Amount, *, Check #, Description</code>).</li>
+</ul>
+<p>Payments to these cards from a Bank of America checking account are matched
+with the card's payment row during processing, the same way Amex, Chase, and
+Citi payments are.</p>
+<p>For bank cash accounts, choose <strong>Checking / Savings Account</strong>, then select
+<strong>Checking - on-budget</strong> or <strong>Savings - off-budget</strong>. Savings use the existing
+cash statement importer; classification controls their grouping in
+<a href="../assets/">Net worth &amp; assets</a>, not transaction categorization.</p>
+<h2 id="import-investments-and-crypto">Import investments and crypto<a class="headerlink" href="#import-investments-and-crypto" title="Permanent link">&para;</a></h2>
+<p>Investments use the same four steps as bank statements: <strong>Source</strong>,
+<strong>Account</strong>, <strong>File</strong>, <strong>Done</strong>.</p>
+<ol>
+<li>On Import, look under <strong>Investments &amp; crypto</strong> (marked <strong>Off budget</strong>) and
+   choose Fidelity, Merrill, Robinhood, or Coinbase.</li>
+<li>Choose the <strong>Account type</strong> and enter an <strong>Account name</strong>. Names already
+   used for that type are suggested, so later files join the same account.
+   Fidelity skips this because each export names its own accounts. <strong>Which file
+   do I need?</strong> explains where to download the file and what is counted.</li>
+<li>Drop in one or many files and select <strong>Save</strong>. Each file is checked on its
+   own: a rejected file is listed with the reason, and the others are still saved.</li>
+<li>The last step lists what was imported. Balances are already on
+   <a href="../assets/">Net worth</a>; no processing run is needed unless the file is dated
+   outside your <a href="../assets/#dates-shown">last processing range</a>, which this step
+   tells you.</li>
+</ol>
+<p>A rejected file offers a fix when there is one:</p>
+<ul>
+<li><strong>No date in the file:</strong> enter the date the balances are from, then select
+  <strong>Save with this date</strong>.</li>
+<li><strong>An import already exists for that account and date:</strong> select <strong>Replace with
+  this file</strong>, or <strong>Keep the earlier one</strong>.</li>
+</ul>
+<p>To see, open or remove what you imported, use the account card's
+<a href="#viewing-saved-source-files">View source files</a>.</p>
+<h2 id="fidelity-stocks-retirement">Fidelity stocks &amp; retirement<a class="headerlink" href="#fidelity-stocks-retirement" title="Permanent link">&para;</a></h2>
+<p>Use a complete Fidelity Positions CSV (not a PDF or transaction history). It
+imports all accounts in one export, sums each account's <code>Current value</code>, reads
+<code>Account name</code>, and uses the <code>Date downloaded</code> footer as the snapshot date. If
+the footer is missing, FinAgent asks for the date after you select <strong>Save</strong>.
+Several exports can be imported at once. Workplace 401(k) exports must use the
+same columns.</p>
+<p>Balances appear immediately in <strong>Net worth &amp; assets</strong>, without running the
+categorization pipeline. All Fidelity accounts are off-budget. IRA and 401(k)
+accounts are grouped separately as retirement. HSA is shown as a separate
+non-retirement group. Positions never count as income or spending on Overview.</p>
+<p>Review account subtotals in <strong>Net worth &amp; assets</strong>. Each imported investment
+account appears once (deduplicated across exports) in the <strong>Off budget</strong> group
+of the <strong>Accounts</strong> list (see <a href="#account-status">Account status</a>).</p>
+<h3 id="emergency-fund-accounts">Emergency fund accounts<a class="headerlink" href="#emergency-fund-accounts" title="Permanent link">&para;</a></h3>
+<p>Open the three-dot menu on a processed or draft bank card (checking or savings)
+and choose <strong>Use as emergency account</strong> to include it in the optional
+<a href="../budget/#emergency-fund">Emergency Fund</a> on Budget. Taxable brokerage cards in the Accounts list's <strong>Off budget</strong> group
+(Fidelity, Merrill, Robinhood) have the same action. Credit cards, IRAs, Roth accounts,
+401(k)/403(b) plans, HSAs, and crypto (Coinbase) cannot be selected; their menu shows <strong>Why not an
+emergency fund?</strong> with the reason (for example, retirement withdrawals can carry
+taxes or early-withdrawal penalties). <strong>Remove from emergency fund</strong> deletes only
+the designation and its settings, never statements or balances. A draft bank
+account has no balances until its statements are processed.</p>
+<p>A partial positions export is not a full
+account balance; exports with incomplete <code>Percent of account</code> coverage are
+flagged. <code>--</code> in Current value imports as zero for empty or bankrupt holdings
+without dropping the holding or account. Other missing or unavailable current
+values cause an import error.</p>
+<p>Re-importing the same file does not duplicate balances. To correct a snapshot
+on the same date, select <strong>Replace with this file</strong> when asked; the new export
+must include all accounts from the earlier one. Removing an export removes that date's checkpoints for all
+its accounts, not bank transactions or other snapshots.</p>
+<h2 id="merrill-401k-ira-stock-accounts">Merrill 401(k), IRA &amp; stock accounts<a class="headerlink" href="#merrill-401k-ira-stock-accounts" title="Permanent link">&para;</a></h2>
+<p>Two kinds of file are accepted, and several can be imported at once:</p>
+<ul>
+<li><strong>A 401(k) statement PDF.</strong> FinAgent reads the statement period, beginning
+  and ending balance, employee and employer contributions, fees, investment
+  change, and every fund holding. Nothing is saved unless those figures add up
+  to the cent: beginning balance plus activity must equal the ending balance,
+  and the holdings must add up to it as well. The year-to-date "Contributions
+  this year" figures are kept separately and never mixed into the period.</li>
+<li><strong>A holdings CSV</strong> for any Merrill account (401(k), IRA, stocks and
+  brokerage, other retirement, or HSA). It needs one fund/description column
+  and one value column (for example <code>Description</code> and <code>Value</code>). Optional
+  <code>Units</code>, <code>Price</code>, and <code>As Of</code> columns are used when present, and a <code>Total</code>
+  row, if there is one, must match the holdings exactly. The snapshot date comes
+  from the <code>As Of</code> column, or FinAgent asks for it when the column is missing. A file that cannot be
+  read exactly is rejected with the reason; nothing is guessed.</li>
+</ul>
+<p>Merrill statements have no account number, so you name each account once
+(<strong>Account name</strong>) and use the same name for later statements. A PDF can omit
+the name and uses the plan name printed on the statement; a CSV always needs
+one. PDFs are accepted when the account type is <strong>401(k)</strong>; every other type
+takes a CSV.</p>
+<p>Importing creates a balance snapshot only. It never creates transactions or
+budget income/spending, and all Merrill accounts are <strong>off-budget</strong>. They appear
+immediately on <a href="../assets/">Net worth &amp; assets</a>, where a <strong>Statement activity
+and holdings</strong> section shows the reconciled figures. Re-importing the same file
+changes nothing; a different file for the same account and date asks before
+replacing the earlier one.</p>
+<h2 id="robinhood-stocks-ira">Robinhood stocks &amp; IRA<a class="headerlink" href="#robinhood-stocks-ira" title="Permanent link">&para;</a></h2>
+<p>Two kinds of file are accepted for an individual (brokerage) or IRA account,
+both under Account → Reports and statements in Robinhood. Choose <strong>Individual /
+brokerage</strong> or <strong>Roth or traditional IRA</strong>; the account name defaults to
+<code>Robinhood</code>. Use the same name for both kinds of file to combine them.</p>
+<p>Turn on <strong>Use live stock prices</strong> if you want newer prices than your files have
+(see <a href="../assets/#live-stock-prices">Live stock prices</a>).</p>
+<h3 id="monthly-statement-pdf">Monthly statement PDF<a class="headerlink" href="#monthly-statement-pdf" title="Permanent link">&para;</a></h3>
+<p>The statement prints the account's real <strong>Portfolio Value</strong>, so start with your
+latest one. Its opening and closing values become the account's balance on the
+first and last day of the statement, and its holdings show their share count
+and price.</p>
+<ul>
+<li>Nothing is saved unless the statement agrees with itself to the cent: the
+  holdings add up to <strong>Total Securities</strong>, and securities plus <strong>Net Account
+  Balance</strong> equal <strong>Portfolio Value</strong>.</li>
+<li>A statement for the wrong account type, or for a different Robinhood account
+  than the one already saved under that name, is rejected.</li>
+<li>A second statement for the same period asks before replacing the first.</li>
+</ul>
+<h3 id="activity-report-csv">Activity report CSV<a class="headerlink" href="#activity-report-csv" title="Permanent link">&para;</a></h3>
+<p>The activity file has <code>Activity Date, Process Date, Settle Date, Instrument,
+Description, Trans Code, Quantity, Price, Amount</code> columns and a disclaimer row
+at the end.</p>
+<p><strong>With a statement</strong>, activity after the statement's closing date is applied on
+top of its shares, prices, and cash. A holding keeps its statement price until a
+newer trade shows another price, so import a newer statement to update the
+value. Trades that settle after the closing date count as newer activity.</p>
+<p><strong>Without a statement</strong>, the value is <strong>derived from the activity</strong>, because
+the file has no current quotes:</p>
+<ul>
+<li>Holdings follow buys, sells, share transfers in/out, and splits. Each
+  dividend row prints the share count on its record date (<code>- 82 shares at
+  0.096</code>), which re-anchors that holding, so a report without the original
+  purchase still shows the shares held.</li>
+<li>Each holding is valued at its latest Buy/Sell price in the activity. A
+  holding with no trade price (for example a dividend-only report) is listed
+  but <strong>not counted</strong>, and the account is flagged as partial.</li>
+<li>Cash is the net of every <code>Amount</code> (deposits, trades, dividends, interest,
+  fees), never below zero.</li>
+</ul>
+<p>Balances appear immediately on <a href="../assets/">Net worth &amp; assets</a> as an
+<strong>off-budget</strong> account (IRA accounts are grouped as retirement), with month-end
+checkpoints built from the activity and a <strong>Holdings and activity</strong> detail.
+Overlapping or newer reports can be imported at any time: identical rows are
+counted once. Removing one file recalculates the account from the remaining
+files.</p>
+<h2 id="coinbase-crypto">Coinbase crypto<a class="headerlink" href="#coinbase-crypto" title="Permanent link">&para;</a></h2>
+<p>Download <strong>transaction statements</strong> from Coinbase (Profile → Statements → <strong>All
+accounts</strong>) as PDF, CSV, or both. Both list the same transactions, and a
+transaction that appears in several files is counted once.</p>
+<ul>
+<li><strong>PDF:</strong> its <strong>Portfolio Summary</strong> also prints how much of each coin you hold and
+  its price on the last day. That sets your real holdings on that date, even if
+  earlier statements are missing. The file is saved only if every transaction can
+  be read and the coin values add up to the printed <strong>Total Market Value</strong>. Export
+  it with <strong>all assets</strong> and <strong>all transaction types</strong>; filtered reports are refused.</li>
+<li><strong>CSV:</strong> lists transactions only, so holdings are rebuilt from every CSV you
+  import.</li>
+</ul>
+<p>For exact balances, import the latest PDF. For cost and gains, also import the
+statements that cover your purchases.</p>
+<p>Each CSV starts with a <code>User</code> line and then the columns
+<code>ID, Timestamp, Transaction Type, Asset, Quantity Transacted, Price Currency,
+Price at Transaction, Subtotal, Total (inclusive of fees and/or spread), Fees
+and/or Spread, Notes</code>. Import every statement you have, in one go if you like;
+the account name defaults to <code>Coinbase</code>. Statements for a different Coinbase
+user cannot be added to the same account name.</p>
+<p>FinAgent rebuilds every coin you hold from all imported statements:</p>
+<table>
+<thead>
+<tr>
+<th>Transaction type</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buy, Advanced Trade Buy</td>
+<td>Adds the coins; cost basis is the fee-inclusive <strong>Total</strong></td>
+</tr>
+<tr>
+<td>Sell, Advanced Trade Sell</td>
+<td>Removes coins at average cost; realized gain = proceeds − removed basis</td>
+</tr>
+<tr>
+<td>Convert</td>
+<td>Sells the source coin and buys the target coin read from the notes (<code>Converted 50 ADA to 0.4 SOL</code>)</td>
+</tr>
+<tr>
+<td>Staking Income, Inflation Reward</td>
+<td>Adds coins as staking income, valued when received</td>
+</tr>
+<tr>
+<td>Learning Reward, Coinbase Earn, rewards, Receive from Coinbase</td>
+<td>Adds coins as rewards, valued when received</td>
+</tr>
+<tr>
+<td>Receive (external), Send</td>
+<td>Moves coins in or out at average cost</td>
+</tr>
+<tr>
+<td>Retail Staking Transfer, staking moves</td>
+<td>Ignored for holdings (coins move between wallet and staked balance)</td>
+</tr>
+<tr>
+<td>USD Deposit / Withdrawal</td>
+<td>Tracked as cash flow only; the USD wallet is not counted as crypto</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Overlapping statements are merged by Coinbase <strong>transaction ID</strong>, so each
+  transaction counts once.</li>
+<li>The <strong>current price</strong> of each coin is the latest price in
+  your statements, shown with its date. Prices older than 31 days are marked
+  <strong>stale</strong>. There is no live price lookup.</li>
+<li>Periods between statements are reported as <strong>missing statement periods</strong>.
+  Coins sold or sent beyond what the statements show arriving are reported, and
+  their proceeds are shown as <em>sold without a known basis</em> instead of gain.</li>
+</ul>
+<p>The total crypto value counts toward <strong>Off-budget</strong> and <strong>Total tracked assets</strong>
+on <a href="../assets/">Net worth &amp; assets</a> as its own <strong>Crypto</strong> category (not
+retirement), and a dedicated <strong>Crypto</strong> section appears there once a Coinbase
+statement is imported. Crypto is never spending or income and cannot be used as
+an emergency-fund account.</p>
 <h2 id="import-a-statement">Import a statement<a class="headerlink" href="#import-a-statement" title="Permanent link">&para;</a></h2>
+<p>These steps are for <strong>Banks &amp; cards</strong>. For Fidelity, Merrill, Robinhood, and
+Coinbase, see <a href="#import-investments-and-crypto">Import investments and crypto</a>.</p>
 <ol>
 <li>Export transactions from the bank website in a supported format.</li>
 <li>Select <strong>Import statements</strong> in the top-right dashboard tools.</li>
-<li>Choose the institution and account type.</li>
+<li>Under <strong>Banks &amp; cards</strong>, choose the institution, then the account type.</li>
 <li>Enter the account's last four digits.</li>
 <li>Optionally enter an alphanumeric account label.</li>
 <li>Optionally enter both statement dates in <code>YYYYMMDD</code> format.</li>
-<li>Choose the downloaded file and select <strong>Import</strong>.</li>
+<li>Choose the downloaded file and select <strong>Save statement</strong>.</li>
 </ol>
 <p>Repeat these steps for every statement you want included, then select
 <strong>Run processing</strong> to continue to <a href="../processing/">Process</a>.</p>
+<p>You can pick several files at once for the same account. Each file is checked
+on its own: if one is rejected (for example, a PDF for a different account),
+the others are still saved and the rejected file is listed with the reason.</p>
+<h3 id="fix-a-last-four-mismatch">Fix a last-four mismatch<a class="headerlink" href="#fix-a-last-four-mismatch" title="Permanent link">&para;</a></h3>
+<p>When a PDF statement belongs to a different account number than the last four
+digits you entered, the rejected file shows both numbers and offers two
+choices:</p>
+<ul>
+<li><strong>Use</strong> <em>(detected digits)</em> <strong>and retry</strong> imports that one file again with
+  the last four digits printed on the statement. The account label is left
+  blank, so FinAgent reuses the saved label for that account or creates a new
+  one. Existing accounts and statements are not changed.</li>
+<li><strong>Keep rejected</strong> leaves the file out. Nothing is saved.</li>
+</ul>
+<h2 id="pdf-statements-bank-of-america-american-express-chase-and-capital-one">PDF statements (Bank of America, American Express, Chase and Capital One)<a class="headerlink" href="#pdf-statements-bank-of-america-american-express-chase-and-capital-one" title="Permanent link">&para;</a></h2>
+<p>Bank of America monthly e-statements can be imported as PDFs for <strong>checking</strong>,
+<strong>savings</strong>, and <strong>credit card</strong> accounts. American Express, Chase, and Capital
+One PDFs are supported for <strong>credit-card accounts only</strong> (Capital One includes
+co-branded cards such as Kohl's); Chase checking/savings and Capital One 360
+CSV imports continue to work normally. Prefer the bank's transaction CSV whenever
+available. PDFs go through two steps:</p>
+<ol>
+<li><strong>PDF → transaction CSV.</strong> FinAgent reads the statement's text (or uses the
+   local OCR engine for a scanned PDF), finds the account number, the
+   statement period, and every transaction. Bank of America uses the layouts
+   below to write the same CSV as its website download:<ul>
+<li>Checking / savings: the summary block, then
+  <code>Date, Description, Amount, Running Bal.</code> — deposits positive,
+  withdrawals, checks, and fees negative, with a running balance that
+  starts at the statement's beginning balance.</li>
+<li>Credit card: <code>Posted Date, Reference Number, Payee, Address, Amount</code> —
+  purchases, fees, and interest negative; payments and credits positive.
+   American Express and Chase credit-card statements instead produce
+   <code>Date, Description, Amount, FinAgent PDF Statement</code>. Chase totals come only
+   from the first-page <strong>ACCOUNT SUMMARY</strong> block (so the APR table is never
+   read as a total), and transactions come from <strong>ACCOUNT ACTIVITY</strong>; Amazon
+   <em>Order Number</em> lines under a purchase are not added to its description, and
+   amounts under $1 printed without a leading zero (<code>.64</code>) are read correctly. American Express keeps
+   the statement's printed signs (charges positive; payments and credits
+   negative); Chase reverses the printed signs. Capital One credit-card
+   statements produce the same columns as the Capital One card CSV download
+   (<code>Transaction Date, Posted Date, Card No., Description, Category, Debit,
+   Credit</code>) plus the <code>FinAgent PDF Statement</code> marker. Their totals come from
+   the first-page <strong>Account Summary</strong> (Previous Balance, Payments, Other
+   Credits, Transactions, Cash Advances, Fees Charged, Interest Charged, New
+   Balance); rows come from the <code>#1234: Payments, Credits and Adjustments</code>,
+   <code>#1234: Transactions</code>, <strong>Fees</strong>, and <strong>Interest Charged</strong> sections, and the
+   year of each <code>Dec 20</code> date comes from the billing cycle. The normal bank adapters then
+   normalize both to FinAgent's usual signs (spending negative, money received
+   positive). The final column marks these generated credit-card PDFs so a
+   valid Chase or Capital One transaction dated before the statement opening date is not
+   removed by filename date filtering; unmarked CSV imports keep their existing
+   date filtering.</li>
+</ul>
+</li>
+<li><strong>Normal import.</strong> The CSV is filed like any downloaded statement, using
+   the statement period as its dates. Process then removes duplicates, matches
+   card payments with checking payments, categorizes, and merges exactly as it
+   does for CSV downloads. American Express statements print only a closing
+   date, so FinAgent calculates the opening date from <strong>Days in Billing
+   Period</strong> (a 30-day period closing 09/11 opens 08/13). Only if that line is
+   also missing does it use the earliest transaction date, with a warning that
+   the start date is inferred.</li>
+</ol>
+<p>Before anything is saved, each PDF is checked:</p>
+<ul>
+<li>The account number on the statement must end in the <strong>last four digits</strong>
+  you entered.</li>
+<li>The statement type must match the account type you chose (<strong>Checking /
+  Savings</strong> vs <strong>Credit Card</strong>). A savings statement sets the account's
+  Net worth classification to savings unless you chose one.</li>
+<li>The transactions read from the PDF must add up to the statement's own
+  summary (deposits, withdrawals, checks, fees and ending balance for bank
+  accounts; payments/credits, purchases or charges, fees, interest and balance
+  change for credit cards). Unsupported or inconsistent layouts are rejected
+  rather than partially imported.</li>
+</ul>
+<p>A PDF that fails any check is not imported, and the reason is shown.
+Statements need a recognizable text/layout structure. Scanned pages use the
+local OCR engine when available; blank pages do not require OCR.</p>
+<p>To test just the PDF → CSV step without importing anything, run:</p>
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>myenv<span class="w"> </span>python<span class="w"> </span>scripts/test_statement_pdf_conversion_local.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>statement.pdf<span class="w"> </span>--bank<span class="w"> </span>amex<span class="w"> </span>--account-type<span class="w"> </span>credit<span class="w"> </span>--out-dir<span class="w"> </span>/tmp/pdf-csv
+</code></pre></div>
+<p>Use <code>--bank boa</code>, <code>--bank amex</code>, or <code>--bank chase</code> as appropriate. The local
+converter prints the detected account, period, totals checks, and CSV path.</p>
 <h2 id="account-status">Account status<a class="headerlink" href="#account-status" title="Permanent link">&para;</a></h2>
-<p>Each linked account shows a <strong>Processed</strong> or <strong>Draft</strong> badge. Draft means the
+<p>The <strong>Accounts</strong> list groups cards into <strong>On budget</strong> (checking and
+credit-card statements whose transactions feed spending, income, and Budget)
+and <strong>Off budget</strong> (checking imports classified as Savings, plus Fidelity,
+Merrill, Robinhood, and Coinbase investment accounts). Investment cards show the
+account name with the last four characters of the account number (Merrill,
+Robinhood, and Coinbase have no account number, so only the name), and their
+three-dot menu offers <strong>View source files</strong> and the emergency-fund action.</p>
+<p>Each bank account card shows a <strong>Processed</strong> or <strong>Draft</strong> badge. Draft means the
 account's imported statement has not been found in your merged dashboard data
 yet; Processed means it has. This is a live check against the dashboard's
 merged transaction history each time the Import page loads, so the badge
@@ -1280,6 +2134,61 @@ stays correct even if a manual reset or edit changes what's actually on the
 dashboard, not just what was clicked "Import" once. The date range shown
 under a Processed account reflects the earliest and latest transaction dates
 actually found for it, not the dates typed in during import.</p>
+<p>Fidelity, Merrill, Robinhood, and Coinbase investment cards show <strong>Processed</strong>
+as soon as a snapshot is imported (they need no processing step), with the date
+range from the first to the latest snapshot. Robinhood and Coinbase cards are
+marked <strong>Partial export</strong> when some holdings are unpriced or statements have
+gaps.</p>
+<h2 id="viewing-saved-source-files">Viewing saved source files<a class="headerlink" href="#viewing-saved-source-files" title="Permanent link">&para;</a></h2>
+<p>Every account card's three-dot menu opens the files behind that account:
+<strong>View source CSV</strong> for bank and card accounts, <strong>View source files</strong> for
+Fidelity, Merrill, Robinhood, and Coinbase. Choose a file from the list to read
+it. PDFs are shown as PDFs.</p>
+<p>For the selected file you can also choose:</p>
+<ul>
+<li><strong>Open in browser</strong> opens it in a new tab.</li>
+<li><strong>Open in app</strong> opens it in your computer's default app for that file type,
+  such as Excel or Numbers for a CSV.</li>
+<li><strong>Show in Finder</strong> (<strong>File Explorer</strong> on Windows, your file manager on Linux)
+  shows where it is saved.</li>
+<li><strong>Remove file</strong> (investment files only) deletes it after you confirm, and the
+  account is updated from its remaining files. Removing a Fidelity export
+  affects every account in that file.</li>
+</ul>
+<p><strong>Open in app</strong> and <strong>Show in …</strong> use the saved original. Don't edit or move
+it there, because FinAgent calculates from it. They are not available in Docker,
+which has no desktop.</p>
+<p>For bank accounts, converted text exports show the saved CSV conversion, not
+categorized transactions. Older manually imported files are included when their
+account/date filenames match; accounts with no retained source files say so.
+Close the viewer with its close button or Escape.</p>
+<h2 id="rename-or-delete-an-account">Rename or delete an account<a class="headerlink" href="#rename-or-delete-an-account" title="Permanent link">&para;</a></h2>
+<p>A bank account card's three-dot menu also offers:</p>
+<ul>
+<li><strong>Rename</strong> sets a nickname (up to 60 characters) shown on cards, on the
+  Transactions page, and in the dashboard's account breakdowns and
+  emergency-fund cards. The nickname is read live, so it appears after a page
+  refresh without reprocessing; saved statement filenames keep the original
+  label.</li>
+<li><strong>Delete</strong> asks what to remove:<ul>
+<li><strong>Remove import record only</strong> deletes the saved statement files.
+  Transactions already merged into the dashboard stay.</li>
+<li><strong>Also remove its transactions</strong> also deletes every transaction from
+  this account (matched by institution, account type, and last four
+  digits) from the dashboard's transaction master.</li>
+</ul>
+</li>
+</ul>
+<p>Export a <a href="../settings/#recovery-data">Recovery Data</a> backup first if you may
+need the files again.</p>
+<h2 id="assign-an-account-to-a-family-member">Assign an account to a family member<a class="headerlink" href="#assign-an-account-to-a-family-member" title="Permanent link">&para;</a></h2>
+<p>When the <a href="../family/">Family account</a> is on, each account card shows its
+member, and the three-dot menu gains <strong>Assign family member</strong>. Expand it,
+choose a member and select <strong>Save</strong>. If the account already has merged
+transactions, FinAgent asks whether to override them. <strong>Yes</strong> reassigns all of
+them (including ones you set one by one); <strong>No, future imports only</strong> keeps
+them and applies the member to transactions imported later. With only one family
+member the list shows just that person.</p>
 <h2 id="account-labels">Account labels<a class="headerlink" href="#account-labels" title="Permanent link">&para;</a></h2>
 <p>Labels make multiple accounts from the same institution easier to recognize.
 FinAgent remembers a label for the matching institution, account type, and last
@@ -1301,20 +2210,25 @@ processing directory.</p>
 <p>FinAgent also stores reusable account metadata in
 <code>statement_accounts.json</code> inside the statements folder. This local file keeps
 labels and automatic date ranges consistent.</p>
+<h2 id="statements-from-another-profile">Statements from another profile<a class="headerlink" href="#statements-from-another-profile" title="Permanent link">&para;</a></h2>
+<p>If you already imported statements in another profile, you don't need to
+download or upload them again. Export that profile and use <strong>Partial merge</strong>
+under <a href="../settings/#merge-statements-from-another-profile">Recovery Data</a>.</p>
 <h2 id="importing-by-hand">Importing by hand<a class="headerlink" href="#importing-by-hand" title="Permanent link">&para;</a></h2>
 <p>Advanced users can place supported files directly into a matching folder such
 as <code>&lt;statements&gt;/BOA/CheckingAC/</code>. Use the same naming pattern as existing files
 so account and date metadata can be parsed reliably. The dashboard Import page
 is recommended because it validates and names the file for you.</p>
 <h2 id="duplicate-and-corrected-statements">Duplicate and corrected statements<a class="headerlink" href="#duplicate-and-corrected-statements" title="Permanent link">&para;</a></h2>
-<p>Import does not delete earlier files. If a bank issues a corrected export,
+<p>Bank statement import does not delete earlier files. If a bank issues a corrected export,
 remove or archive the superseded statement from the statements folder before
 processing to avoid duplicate source rows.</p>
 <p>When all files are ready, use <a href="../processing/">Process</a>. Platform-specific
 folder and permission notes are under <strong>Installation</strong> in the navigation.</p>
 <h2 id="receipts">Receipts<a class="headerlink" href="#receipts" title="Permanent link">&para;</a></h2>
-<p>Store receipts (Walmart PDFs) are imported in the <strong>Receipts</strong> section below your accounts and
-break a bank transaction into its items. See <a href="../receipts/">Receipts</a>.</p>
+<p>Store receipts (Walmart, Amazon, and Target, as PDF or PNG) are imported in the
+<strong>Receipts</strong> section below your accounts and break a bank transaction into its
+items. See <a href="../receipts/">Receipts</a>.</p>
 
 
 

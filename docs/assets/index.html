@@ -27,7 +27,7 @@
     
     
       
-        <title>Asset Management - FinAgent Documentation</title>
+        <title>Net worth & assets - FinAgent Documentation</title>
       
     
     
@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -85,7 +124,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#asset-management-dev" class="md-skip">
+        <a href="#net-worth-assets" class="md-skip">
           Skip to content
         </a>
       
@@ -121,7 +160,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Asset Management
+              Net worth & assets
             
           </span>
         </div>
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -581,6 +634,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -589,6 +696,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -759,7 +893,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -776,7 +910,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -802,10 +936,93 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#dates-shown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dates shown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Classification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-you-see" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         What you see
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merrill-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Merrill accounts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robinhood-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robinhood accounts
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Robinhood accounts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#live-stock-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Live stock prices
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Crypto
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fidelity-positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fidelity positions
       </span>
     </span>
   </a>
@@ -1018,10 +1235,93 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#dates-shown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dates shown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Classification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-you-see" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         What you see
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merrill-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Merrill accounts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robinhood-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robinhood accounts
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Robinhood accounts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#live-stock-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Live stock prices
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Crypto
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fidelity-positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fidelity positions
       </span>
     </span>
   </a>
@@ -1054,30 +1354,220 @@
                 
                   
 
-<h1 id="asset-management-dev"><span class="twemoji finagent-page-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-landmark" viewBox="0 0 24 24"><path d="M10 18v-7M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7M18 18v-7M3 22h18M6 18v-7"/></svg></span> Asset Management (Dev)<a class="headerlink" href="#asset-management-dev" title="Permanent link">&para;</a></h1>
-<p class="finagent-ui-path"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-landmark" viewBox="0 0 24 24"><path d="M10 18v-7M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7M18 18v-7M3 22h18M6 18v-7"/></svg></span> <strong>In FinAgent:</strong> Configuration <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span> <strong>Asset Management (Dev)</strong></p>
-<p>Asset Management tracks checking account balances over time, anchored to each
-statement's own <strong>"Beginning balance as of"</strong> line rather than a running tally
-derived from individual transactions. It is labeled <strong>(Dev)</strong> because balance
-checkpoints are currently only produced from Bank of America statements, but
-the page itself is available from the gear menu in both the Personal and Dev
-profiles.</p>
+<h1 id="net-worth-assets"><span class="twemoji finagent-page-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-landmark" viewBox="0 0 24 24"><path d="M10 18v-7M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7M18 18v-7M3 22h18M6 18v-7"/></svg></span> Net worth &amp; assets<a class="headerlink" href="#net-worth-assets" title="Permanent link">&para;</a></h1>
+<p class="finagent-ui-path"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-landmark" viewBox="0 0 24 24"><path d="M10 18v-7M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7M18 18v-7M3 22h18M6 18v-7"/></svg></span> <strong>In FinAgent:</strong> Main navigation <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span> <strong>Net worth</strong> (after Transactions)</p>
+<p>This page combines bank balances, dated Fidelity positions, Merrill
+statements, Robinhood activity, and Coinbase crypto statements without putting
+investment balances on Overview or counting positions as spending or income.
+It is available in the main navigation in both Personal and Dev profiles.</p>
+<p>The net-worth view currently covers <strong>tracked assets only</strong>. Debts, property,
+and other untracked assets are not included, so it is not a complete
+assets-minus-liabilities calculation.</p>
+<h2 id="dates-shown">Dates shown<a class="headerlink" href="#dates-shown" title="Permanent link">&para;</a></h2>
+<p>Net worth follows the <strong>date range of your last processing run</strong>, like the rest
+of the dashboard. The summary card at the top shows them under <strong>Total tracked
+assets</strong>.</p>
+<ul>
+<li>Only balances dated inside the range are counted or charted. If you processed
+  everything (no dates), every balance counts.</li>
+<li>An account whose newest balance is outside the range is left out of the totals
+  and named in the summary card. If a counted account also has newer balances, the
+  card says so. Select <strong>Process other dates</strong> to include them.</li>
+<li>Crypto and stocks you got before the range still count as holdings. Their
+  income, trades, fees, realized gains, and charts cover only the range.</li>
+</ul>
+<p>A balance you just imported can therefore stay out of Net worth until you run
+<a href="../processing/">Process</a> with dates that include it. Import tells you when that
+happens. The <a href="../budget/#emergency-fund">Emergency fund</a> keeps using all dates.</p>
+<h2 id="classification">Classification<a class="headerlink" href="#classification" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Included accounts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On-budget</td>
+<td>Bank checking only</td>
+</tr>
+<tr>
+<td>Off-budget</td>
+<td>Bank savings, every Fidelity, Merrill, and Robinhood account, and Coinbase crypto</td>
+</tr>
+<tr>
+<td>Retirement (off-budget subset)</td>
+<td>IRA, Roth IRA, rollover IRA, 401(k), and other explicitly named retirement plans</td>
+</tr>
+<tr>
+<td>Non-retirement</td>
+<td>Checking, savings, brokerage/stocks, HSA, and crypto</td>
+</tr>
+</tbody>
+</table>
+<p>Retirement is a subset, not an additional amount to add to total assets.
+Account names containing <code>IRA</code> identify IRA accounts; <code>401(k)</code> / <code>401K</code>
+identify workplace retirement accounts. Ordinary Fidelity accounts are
+non-retirement. HSA is shown separately. Crypto is its own <strong>Crypto</strong>
+category: off-budget, non-retirement, and part of total tracked assets.</p>
+<p>Choose <strong>Savings - off-budget</strong> when importing a bank cash statement, or use
+the classification selector on its asset card later. Savings reuse the existing
+bank cash-statement processor and local folder layout, preserving existing
+transaction processing. The classification changes this net-worth view, not
+historical transactions, budget categories, or budget limits.</p>
 <h2 id="what-you-see">What you see<a class="headerlink" href="#what-you-see" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A <strong>Beginning -&gt; Current</strong> balance strip for each tracked checking account,
-  taken straight from statement checkpoints.</li>
+<li>Total assets, on-budget, off-budget, retirement and non-retirement totals,
+  plus account counts and subtotals by classification.</li>
+<li><strong>Total on-budget tracked balance</strong> and <strong>All tracked assets over time</strong>
+  charts. Accounts enter the total at their first known balance; later points
+  carry forward the last known balance, never a future balance.</li>
+<li>A <strong>Beginning -&gt; Current</strong> balance strip for each tracked account.</li>
 <li>A month-by-month <strong>coverage heatmap</strong> showing which months have a real
   checkpoint and which are gaps (no statement imported for that month yet).</li>
-<li>A balance trend chart once an account has more than one checkpoint.</li>
+<li>Smooth balance curves connect dated checkpoints for checking, savings,
+  Fidelity accounts, and aggregate totals. Intermediate curve values are
+  illustrative, not measured balances. A single snapshot remains a dot.
+  Multiple snapshots within one month retain their individual dates.</li>
 <li>Accounts whose bank does not yet supply a beginning-balance line are listed
   separately, with a note that their numbers are estimated from the
   per-transaction running balance instead.</li>
 </ul>
+<p>Totals use each account's latest balance inside the dates shown. If dates differ, the page
+shows the oldest and newest dates: this is not a simultaneous market valuation.
+History can grow because an account was newly tracked, not just because an
+investment gained value. Accounts without balance data are excluded and listed
+explicitly.</p>
+<p>The <strong>Import bank, investment or crypto balances</strong> button is at the bottom of the page.
+<strong>Refresh Bank of America balance checkpoints</strong> and the result of its last run
+are in the summary card at the top.</p>
+<h2 id="merrill-accounts">Merrill accounts<a class="headerlink" href="#merrill-accounts" title="Permanent link">&para;</a></h2>
+<p>Import a Merrill 401(k) statement PDF or a holdings CSV by choosing <strong>Merrill</strong>
+under <strong>Investments &amp; crypto</strong> on <a href="../import/">Import</a>. A Merrill
+account is identified by the name you give it, so its card shows that name
+without account digits. Merrill accounts are always off-budget; 401(k) and IRA
+accounts also count as retirement.</p>
+<p>A PDF contributes two dated balances (the period's beginning and ending) and a
+<strong>Statement activity and holdings</strong> section on the account card: beginning
+balance, employee and employer contributions, other credits, withdrawals, fees,
+the change in investment value, the ending balance, and each fund. The card says
+whether the statement reconciled to the cent. "Contributions this year" is a
+separate year-to-date figure and is not part of the period's arithmetic. A CSV
+contributes one dated balance (the sum of its holdings) and its holdings list.</p>
+<p>The balance change over time includes contributions, so it is not an investment
+return. Merrill imports never create transactions, spending, or income, and
+they do not need processing.</p>
+<h2 id="robinhood-accounts">Robinhood accounts<a class="headerlink" href="#robinhood-accounts" title="Permanent link">&para;</a></h2>
+<p>Import Robinhood statement PDFs or activity CSVs by choosing <strong>Robinhood</strong> under
+<strong>Investments &amp; crypto</strong> on <a href="../import/">Import</a>. The account is
+identified by the name you give it. Individual accounts appear under <strong>Stocks &amp;
+brokerage</strong>; IRA accounts under <strong>IRA</strong> and count as retirement. Both are
+off-budget.</p>
+<p>A monthly statement sets the account's value to its printed <strong>Portfolio Value</strong>
+on the closing date, and newer activity is added on top (see
+<a href="../import/#robinhood-stocks-ira">Robinhood stocks &amp; IRA</a>).</p>
+<p>With activity only, values are derived, because that report has no positions or
+current quotes: each holding (from buys, sells, transfers, splits,
+and the share counts printed on dividends) is valued at its latest trade price,
+plus the net cash from all amounts. Month-end checkpoints are built from the
+activity. The card's <strong>Holdings and activity</strong> detail lists each holding,
+cash, deposits, withdrawals, dividends, interest, fees, and realized gains on
+shares whose cost is known. Holdings without a trade price are shown as <strong>Not counted</strong> and the card
+is flagged as a partial value.</p>
+<h3 id="live-stock-prices">Live stock prices<a class="headerlink" href="#live-stock-prices" title="Permanent link">&para;</a></h3>
+<p>A Robinhood statement or activity file only has prices from its own dates, and
+some holdings have no price at all. <strong>Use live stock prices for off-budget
+stocks</strong> fills those in from Yahoo Finance (through the Python package
+<code>yfinance</code>). It is <strong>off by default</strong> and <strong>needs internet</strong>.</p>
+<p>Turn it on when importing Robinhood files, under <strong>Review and run</strong> on
+<a href="../processing/">Process</a>, or in the account's <strong>Holdings and activity</strong> on Net
+worth. It is one setting, saved in your profile.</p>
+<ul>
+<li><strong>On:</strong> stocks whose price is missing or older than your processing range get
+  the closing price for the <strong>last day of the range</strong> (or today, if the range has
+  no end or ends later). Prices update after a Robinhood import, at the end of
+  each processing run started from the dashboard, or with <strong>Update prices now</strong>.</li>
+<li><strong>Off:</strong> only prices from your statements and trades are used, even if live
+  prices were saved before.</li>
+<li>If a ticker can't be found or there is no connection, FinAgent says <strong>Unable to
+  pull</strong> with the reason, and keeps the statement or trade price. A holding with
+  no price stays <strong>Not counted</strong>.</li>
+<li>If a stock split after your latest Robinhood file, its live price is not used,
+  because your share count is from before the split.</li>
+</ul>
+<p>Only ticker symbols are sent, never quantities, values, or account details.
+Options and crypto are not looked up. Prices are saved in
+<code>&lt;statements&gt;/ROBINHOOD/stock_prices.json</code>, so Net worth keeps working offline.</p>
+<h2 id="crypto">Crypto<a class="headerlink" href="#crypto" title="Permanent link">&para;</a></h2>
+<p>Once a Coinbase statement is imported (see <a href="../import/#coinbase-crypto">Coinbase crypto</a>),
+a collapsible <strong>Crypto</strong> section appears below the other account groups. It is
+hidden when no crypto account exists. It shows:</p>
+<ul>
+<li><strong>Current value</strong> across Coinbase accounts, priced at the latest price in your
+  statements (with its date; prices older than 31 days are marked <strong>stale</strong>).
+  There is no live price lookup for crypto.</li>
+<li><strong>Cost basis</strong> (average cost, fee-inclusive; rewards valued when received),
+  <strong>unrealized P/L</strong> with percent, <strong>realized P/L</strong> from sells and conversions,
+  <strong>staking &amp; rewards</strong> earned, total <strong>invested</strong>, sell proceeds, and <strong>fees &amp;
+  spread</strong> paid.</li>
+<li>An <strong>allocation</strong> bar by coin, a <strong>value vs. cost basis</strong> chart built from
+  month-end checkpoints, and a <strong>holdings</strong> table: quantity, <strong>avg cost</strong> (one
+  coin), <strong>realized value</strong> (avg cost × quantity: what you paid), latest price and
+  date, <strong>value</strong> (latest price × quantity), P/L, allocation, and staking/rewards
+  earned. A dash means some of that coin's purchases are not in your imported
+  statements, so its cost is unknown; it is left out of cost basis and P/L.</li>
+<li><strong>Staking &amp; rewards by month</strong>, the top earning coins, an <strong>activity</strong>
+  breakdown by Coinbase transaction type, and <strong>closed positions</strong> with their
+  realized results.</li>
+<li>Per account: statement count, unique transactions, a <strong>coverage bar</strong> of the
+  periods your statements cover, and a <strong>warnings</strong> toggle. Select it to see the
+  full list, such as missing statement periods or coins sold beyond what the
+  statements show arriving.</li>
+</ul>
+<p>The crypto total is included in <strong>Off-budget</strong>, <strong>Non-retirement</strong>, and <strong>Total
+tracked assets</strong> at the top of the page, and listed as <strong>Crypto</strong> in <em>Account
+classification &amp; totals</em>. When statements have gaps or unpriced coins, the
+total is flagged as partial under <em>Account classification &amp; totals</em>. Original statements live under
+<code>&lt;statements&gt;/COINBASE/</code> (Robinhood under
+<code>&lt;statements&gt;/ROBINHOOD/</code>) next to a small JSON file with the account
+name and type; both travel with the recovery archive.</p>
+<h2 id="fidelity-positions">Fidelity positions<a class="headerlink" href="#fidelity-positions" title="Permanent link">&para;</a></h2>
+<p>On <a href="../import/">Import</a>, choose <strong>Fidelity</strong> under <strong>Investments &amp; crypto</strong>.
+Download a complete Positions CSV with <strong>Account number</strong>, <strong>Account name</strong>,
+and <strong>Current value</strong> columns. Each account's total is the sum of its exported
+holdings, including cash/money-market positions; it is not cash available to
+withdraw. A 401(k) CSV must expose those same columns.</p>
+<p>The <code>Date downloaded</code> footer supplies the snapshot date. If absent,
+Import asks for the date when you save the file. Never substitute an automatic upload date for a
+historical snapshot. PDFs and transaction/activity exports are not supported.
+<code>--</code> in Current value is accepted as zero for empty or bankrupt holdings;
+the holding and its account are retained. Other blank or unavailable current
+values cause an explicit import error rather than
+silently understating the account total. If <code>Percent of account</code> values show a
+partial export, the UI flags that the subtotal is incomplete; it never
+extrapolates missing positions.</p>
+<p>Snapshots appear immediately without categorization. Exact re-imports do not
+add duplicate balances. A different export for the same account/date needs
+explicit replacement; replacement must include all accounts in the original
+multi-account export. Import also lets you remove a dated export, removing its
+checkpoints for every account in that file without changing transactions.
+On Import, an account card's <strong>View source files</strong> opens the full original export;
+bank account cards offer <strong>View source CSV</strong> with a dated-file selector.
+Balance totals and coverage warnings stay on Net worth, not on investment
+status cards in Import.</p>
+<p>Original exports live under <code>&lt;statements&gt;/FIDELITY/Positions/</code>. You can also
+place dated Fidelity CSV exports there directly; files without a date footer
+need a <code>fidelity_YYYY-MM-DD_...csv</code> filename. Conflicting account/date values
+produce a visible error until the superseded export is removed.
+<code>asset_classifications.json</code> stores bank classifications in the statements
+folder. Both travel with the existing recovery archive.</p>
 <h2 id="running-or-refreshing-balance-data">Running or refreshing balance data<a class="headerlink" href="#running-or-refreshing-balance-data" title="Permanent link">&para;</a></h2>
 <p>Importing and categorizing statements normally happens on
 <a href="../import/">Import</a> and <a href="../processing/">Process</a>. Asset Management adds a
 <strong>Run asset management</strong> button so Bank of America balance checkpoints can be
 refreshed on their own, without a full all-banks processing run:</p>
+<p>Expand <strong>Refresh Bank of America balance checkpoints</strong> above the totals.</p>
 <ol>
 <li>The <strong>From</strong> and <strong>To</strong> dates default to picking up from the last known
    checkpoint through the most recent date already covered by your dashboard

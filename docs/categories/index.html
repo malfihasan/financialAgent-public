@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -581,6 +634,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -589,6 +696,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -808,6 +942,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#deleting-a-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deleting a category
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deleting a category">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-custom-categories-are-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where custom categories are stored
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#manual-corrections" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -841,7 +1003,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1073,6 +1235,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#deleting-a-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deleting a category
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deleting a category">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-custom-categories-are-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where custom categories are stored
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#manual-corrections" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1126,19 +1316,56 @@ health, financial activity, transfers, entertainment, travel, charity, and
 other common personal-finance activity. The application itself is the current
 reference list, so it stays synchronized with the installed release.</p>
 <h2 id="adding-a-category">Adding a category<a class="headerlink" href="#adding-a-category" title="Permanent link">&para;</a></h2>
-<p>Adding categories is intentionally limited to the <strong>Dev</strong> profile. The built-in
-set is tuned across rules, lookup mappings, model prompts, analytics, and
-budget matching; unnecessary additions fragment reporting history.</p>
-<p>When a genuinely new category is needed:</p>
+<p>Any profile can add a category. Use <strong>Add category</strong> at the top right of
+<strong>Configuration -&gt; Categories</strong>:</p>
 <ul>
-<li>Choose an existing top-level group.</li>
-<li>Enter a subcategory; FinAgent converts it to <code>lower_snake_case</code>.</li>
-<li>Optionally choose an emoji for dashboard display.</li>
-<li>Save it, then update the relevant rule or transaction.</li>
+<li>Choose an existing top-level group, or pick <strong>+ New group…</strong> and name it
+  (for example <em>Pets</em>).</li>
+<li>Enter a subcategory; FinAgent converts it to <code>lower_snake_case</code>, so
+  <em>Vet visits</em> becomes <code>pets:vet_visits</code>.</li>
+<li>Optionally pick an emoji for the category (and for a new group): click one
+  of the quick picks, or open <strong>More emojis…</strong> to browse every standard emoji
+  by group or search by its Unicode name (for example <em>dog</em> or <em>money</em>). No typing of
+  emoji characters is needed.</li>
 </ul>
+<p>The new category appears right away in the Transactions edit and split
+pickers, Budget category mappings, Rules, and the category filters. On the next
+processing run, the <a href="../rules/">Rules</a> engine and the
+<a href="../ai-engine/">AI Engine</a> can also assign it to transactions. Reuse an
+existing category when one fits, so your history stays comparable.</p>
 <p>A newly added category applies to future choices and processing. It does not
 silently rewrite old transactions. Reprocess deliberately if historical rows
-should use it.</p>
+should use it. Names that older FinAgent versions automatically convert to a
+built-in category (for example <code>utilities:water</code>) can't be reused.</p>
+<h2 id="deleting-a-category">Deleting a category<a class="headerlink" href="#deleting-a-category" title="Permanent link">&para;</a></h2>
+<p>Only categories you created can be deleted; built-in categories can't. On
+<strong>Configuration -&gt; Categories</strong>, each category you created (marked <strong>user</strong>)
+has a bin icon. Select it, then select <strong>Delete</strong> on the card to confirm (or
+the <strong>×</strong> to cancel). When you confirm:</p>
+<ul>
+<li>The category (and its emoji) is removed from your categories file. A group
+  you created is removed too once it has no categories left.</li>
+<li>Rules that assign the category are deleted.</li>
+<li>Transactions, split allocations, and receipt items that used it move to
+  <strong>Uncategorized</strong>. Run <a href="../processing/">Process</a> to categorize them again.</li>
+<li>Budget lines that still use the category show a warning until you change
+  them.</li>
+</ul>
+<h3 id="where-custom-categories-are-stored">Where custom categories are stored<a class="headerlink" href="#where-custom-categories-are-stored" title="Permanent link">&para;</a></h3>
+<p>Custom categories live in a JSON file in your profile folder, for example
+<code>~/.finagent/categories.json</code> (or <code>~/.finagent-dev/categories.json</code> for the
+Dev profile). The dashboard footer shows the exact path; the folder icon next
+to it opens the file in Finder or File Explorer.</p>
+<p>To keep the file somewhere else, set <strong>Categories file</strong> under
+<strong>Configuration -&gt; Settings -&gt; Dashboard</strong> to an absolute path ending in
+<code>.json</code>. When you change it, your existing categories are copied to the new
+file if no file exists there yet. Leave the field blank to use the profile
+folder again. In Docker, the file always stays in the mounted <code>/config</code>
+folder.</p>
+<p>The file holds three lists: <code>categories</code> (the <code>group:subcategory</code> values),
+<code>emojis</code> (an emoji for each value), and <code>groups</code> (the label and emoji of any
+group you created). Categories saved by older versions in the install folder
+(<code>automation/categories_dynamic.json</code>) are still read.</p>
 <h2 id="manual-corrections">Manual corrections<a class="headerlink" href="#manual-corrections" title="Permanent link">&para;</a></h2>
 <p>Use the edit action on the <strong>Transactions</strong> page to change one row. FinAgent
 marks the result <code>user_defined</code>; normal processing protects that choice during

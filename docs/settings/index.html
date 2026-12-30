@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -628,6 +681,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Recovery Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#merge-statements-from-another-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Merge statements from another profile
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Family account
+      </span>
+    </span>
+  </a>
+  
 </li>
       
         <li class="md-nav__item">
@@ -749,6 +830,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -757,6 +892,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -918,7 +1080,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1213,6 +1375,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Recovery Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#merge-statements-from-another-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Merge statements from another profile
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Family account
+      </span>
+    </span>
+  </a>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1329,6 +1519,13 @@ runs listen on <code>127.0.0.1</code>, so the dashboard is available only on you
 Documentation normally uses the dashboard port plus 2.</p>
 <p>A port change is saved immediately but takes effect on the next launch. Follow
 <a href="../restart/">Restarting FinAgent</a> after changing it.</p>
+<p><strong>Categories file</strong> sets where your custom categories are saved. Leave it
+blank to use <code>categories.json</code> in the profile folder, or enter an absolute
+path ending in <code>.json</code>. Existing categories are copied to the new location when
+no file exists there yet. This field is hidden in Docker, where the file stays
+in <code>/config</code>. See <a href="../categories/#where-custom-categories-are-stored">Categories</a>.</p>
+<p>The documentation site has its own light and dark theme. Use the sun/moon
+button in the docs header, just like the dashboard toggle.</p>
 <h2 id="location-engine-for-categorization">Location Engine for Categorization<a class="headerlink" href="#location-engine-for-categorization" title="Permanent link">&para;</a></h2>
 <p>The Location Engine runs after Rules and before the AI Engine. Choose one method:</p>
 <ul>
@@ -1354,6 +1551,8 @@ resolve. Available providers are:</p>
 <li><strong>OpenRouter:</strong> hosted API. Add an OpenRouter key and choose one of the listed
   models; complimentary models may be rate-limited.</li>
 <li><strong>Claude:</strong> hosted Anthropic API. Add a billed API key and choose a model.</li>
+<li><strong>OpenAI:</strong> hosted OpenAI API. Add a billed API key and choose a listed or
+  custom model ID. API access is billed separately from ChatGPT subscriptions.</li>
 <li><strong>None:</strong> use deterministic Rules and the optional Location Engine only.</li>
 </ul>
 <p>Use the provider's <strong>Test</strong> button before processing. API keys are stored in
@@ -1381,25 +1580,77 @@ restart.</p>
 authoritative files in place while the archive is being validated.</p>
 <ul>
 <li><strong>Export data</strong> downloads a ZIP containing the active configuration,
-  imported statements, processing output, budgets, transaction splits,
-  dynamic rules, and custom categories.</li>
-<li><strong>Import data</strong> validates a FinAgent recovery ZIP, rejects unexpected or
-  unsafe paths, stages its contents, and replaces the active profile only
-  after validation. Machine-specific paths in the restored config are updated
-  to the current profile's folders.</li>
+  dynamic rules, custom categories, and the whole statements and processing
+  folders. That includes imported statements and receipts, Fidelity and
+  Merrill exports, processing output, budgets and wishlist entries,
+  transaction splits, refund links, family assignments, emergency-fund
+  settings (<code>emergency_fund.json</code>), and recurring-calendar edits
+  (<code>recurring_overrides.json</code>).</li>
+<li><strong>Import data</strong> opens a FinAgent recovery ZIP and asks how to use it.
+  Nothing changes until you confirm.<ul>
+<li><strong>Partial merge</strong> adds statements from the ZIP to this profile and keeps
+  everything already here. See
+  <a href="#merge-statements-from-another-profile">Merge statements from another profile</a>.</li>
+<li><strong>New import</strong> replaces the active profile. The ZIP is validated first,
+  unexpected or unsafe paths are rejected, and machine-specific paths in the
+  restored config are updated to the current profile's folders.</li>
+</ul>
+</li>
 <li><strong>Refresh</strong> reloads the dashboard after an import.</li>
 <li><strong>Reset all data</strong> removes the active config, statements, processing data,
   dynamic rules, and custom categories. It is enabled only after typing
   <code>DELETE MY FINAGENT DATA</code> exactly.</li>
 </ul>
+<h3 id="merge-statements-from-another-profile">Merge statements from another profile<a class="headerlink" href="#merge-statements-from-another-profile" title="Permanent link">&para;</a></h3>
+<p>Use this when the profile you are moving to already has data, so you don't have
+to import the same bank statements again.</p>
+<ol>
+<li>In the profile that has the statements, select <strong>Export data</strong>.</li>
+<li><a href="../profiles/#switch-in-settings">Switch</a> to the profile that should receive
+   them, select <strong>Import data</strong>, and choose the ZIP.</li>
+<li>Keep <strong>Partial merge</strong>. FinAgent lists each account in the ZIP with the
+   number of files to add, the number already here, and the dates they cover.
+   Clear the accounts you don't want.</li>
+<li>Select <strong>Add … statement files</strong>, then <strong>Go to Process</strong> and run
+   <a href="../processing/">Process</a> with dates that cover the added statements.</li>
+</ol>
+<p>How accounts and files are matched:</p>
+<ul>
+<li><strong>Bank accounts</strong> match by bank, account type, and last four digits. Files for
+  an account you already have join it and keep your label and nickname. Other
+  accounts are created with the label, nickname, and checking/savings choice
+  from the ZIP. If a label is already used here, a number is added to it.</li>
+<li><strong>Investments and crypto</strong> (Merrill, Robinhood, Coinbase) match by the account
+  name you gave them. If this profile only has accounts with other names,
+  FinAgent leaves the incoming one cleared: select it only if it really is a
+  different account, or it would be counted twice. A different kind of account
+  with the same name can't be merged. For Fidelity, an export is skipped if this
+  profile already has one for the same account and date.</li>
+<li>Files with identical contents are skipped. Files are never overwritten: if a
+  different bank file has the same name, both are kept and the added one gets a
+  later end date in its file name. Process counts a transaction that appears in
+  both only once.</li>
+</ul>
+<p>Only statement files and those account details are added. Settings and API keys,
+rules, budgets, receipts, category edits, splits, refund links, and family
+assignments are not merged; Process categorizes the added transactions with this
+profile's rules. If a merge fails, the profile is left as it was. Merging is
+available after first-run setup and not while Process is running.</p>
 <div class="admonition danger">
 <p class="admonition-title">Recovery ZIP files contain private data</p>
 <p>An export can contain bank records, processed transactions, local paths,
 and <strong>unmasked API keys</strong> from <code>config.json</code>. Store it like a financial
 backup, do not publish it, and import only archives you trust.</p>
 </div>
-<p>Export is disabled until first-run setup is complete. After import or reset,
+<p>Export is disabled until first-run setup is complete. After a new import or reset,
 reload the page so onboarding and data availability are recalculated.</p>
+<h2 id="family-account">Family account<a class="headerlink" href="#family-account" title="Permanent link">&para;</a></h2>
+<p>The last section on the page, <strong>Family account</strong>, is optional. Switch on
+<strong>Enable family account</strong> to add a family-member column to your transactions
+and add the <strong>Family</strong> tab to the top bar; the page refreshes when you toggle it. The first
+member is the name from <strong>Identity</strong>, and you can add or remove other members
+here at any time. These changes apply immediately and do not use <strong>Save
+changes</strong>. See <a href="../family/">Family</a> for assigning transactions and accounts.</p>
 <h2 id="installed-and-latest-versions">Installed and latest versions<a class="headerlink" href="#installed-and-latest-versions" title="Permanent link">&para;</a></h2>
 <p>Open <strong>About FinAgent</strong> from the application menu to see the installed version.
 It comes from the packaged <code>VERSION</code> file and is the same value printed by
@@ -1447,7 +1698,7 @@ supply a different directory for an advanced launch.</p>
 </tr>
 <tr>
 <td><code>llm_provider</code></td>
-<td><code>ollama</code>, <code>open_router</code>, <code>claude</code>, or <code>none</code></td>
+<td><code>ollama</code>, <code>open_router</code>, <code>claude</code>, <code>openai</code>, or <code>none</code></td>
 <td>AI categorization provider.</td>
 </tr>
 <tr>
@@ -1481,6 +1732,16 @@ supply a different directory for an advanced launch.</p>
 <td>Claude model.</td>
 </tr>
 <tr>
+<td><code>openai_api_key</code></td>
+<td>empty</td>
+<td>OpenAI secret, encrypted at rest and masked in the dashboard.</td>
+</tr>
+<tr>
+<td><code>openai_model</code></td>
+<td><code>gpt-5.4</code></td>
+<td>OpenAI model ID.</td>
+</tr>
+<tr>
 <td><code>temperature</code></td>
 <td><code>0.1</code></td>
 <td>Model randomness, from <code>0</code> to <code>2</code>.</td>
@@ -1499,6 +1760,11 @@ supply a different directory for an advanced launch.</p>
 <td><code>google_places_api_key</code></td>
 <td>empty</td>
 <td>Secret required for both Place API methods.</td>
+</tr>
+<tr>
+<td><code>live_stock_prices</code></td>
+<td><code>false</code></td>
+<td>Pull prices for off-budget stocks from Yahoo Finance. See <a href="../assets/#live-stock-prices">Live stock prices</a>.</td>
 </tr>
 <tr>
 <td><code>nominatim_email</code></td>

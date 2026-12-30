@@ -58,10 +58,11 @@ control on your computer.
 **[▶ Watch the 15-second dashboard tour](assets/dashboard-tour.mp4)**
 
 The tour and read-only demo use synthetic sample data. The demo includes
-the app's Overview, Monthly, Transactions, and Net worth screens. Overview and
-Monthly include category charts, a table, and expandable spending, account, and
-categorization details; Transactions can be searched and filtered; Net worth
-shows sample checking, savings, and retirement balances. Editing, budgets,
+the app's Overview, Monthly, Budget, Transactions, and Net worth screens.
+Overview and Monthly include category charts, a table, and expandable spending,
+account, and categorization details; Budget shows a made-up plan as a heatmap,
+a visual list, or a spreadsheet; Transactions can be searched and filtered; Net
+worth shows sample checking, savings, and retirement balances. Editing,
 statement import, processing, categorization, rules, and settings are available
 in the full app, not the online demo.
 

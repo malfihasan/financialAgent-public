@@ -64,6 +64,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -132,7 +171,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -577,6 +630,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -585,6 +692,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -746,7 +880,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1037,6 +1171,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#receipts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Receipts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dashboard-only-date-view" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1214,6 +1359,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#receipts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Receipts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dashboard-only-date-view" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1352,6 +1508,11 @@ finagent<span class="w"> </span>--profile<span class="o">=</span>dev<span class=
 <td><code>--clean-data</code></td>
 <td>Delete generated temp and transaction output before the run.</td>
 </tr>
+<tr>
+<td><code>--no-asset-management</code></td>
+<td><code>--no-asset-management</code></td>
+<td>Skip refreshing statement balance checkpoints; preserve existing dashboard asset data.</td>
+</tr>
 </tbody>
 </table>
 <p>Examples:</p>
@@ -1489,6 +1650,12 @@ server starts a background processing run:</p>
 merge.</p>
 <div class="highlight"><pre><span></span><code>finagent<span class="w"> </span>--pipeline-only<span class="w"> </span>--overwrite-llm<span class="w"> </span>--overwrite-location
 </code></pre></div>
+<p><code>--reevaluate MODE</code> re-categorizes the transactions marked on the Transactions
+page after the merge. <code>MODE</code> is <code>all</code> (rules → location → AI), <code>location_ai</code>,
+or <code>ai</code>. Interactive terminal runs ask instead when transactions are marked;
+with <code>--yes</code> and no <code>--reevaluate</code>, marks are kept for a later run.</p>
+<div class="highlight"><pre><span></span><code>finagent<span class="w"> </span>--pipeline-only<span class="w"> </span>--yes<span class="w"> </span>--reevaluate<span class="w"> </span>ai
+</code></pre></div>
 <h2 id="cloud-api-keys">Cloud API keys<a class="headerlink" href="#cloud-api-keys" title="Permanent link">&para;</a></h2>
 <p>Keys saved in <a href="../settings/">Settings</a> or <code>finagent --setup</code> are loaded from the
 active profile. For a temporary shell-only provider choice, set the matching
@@ -1547,6 +1714,46 @@ finagent<span class="w"> </span>--llm-provider<span class="w"> </span>claude<spa
 </table>
 <p>These operations are intentionally separate from a normal <a href="../processing/">Process</a>
 run. Back up local data before a reset.</p>
+<h2 id="receipts">Receipts<a class="headerlink" href="#receipts" title="Permanent link">&para;</a></h2>
+<p>Imported Walmart, Amazon, and Target receipts are processed after the banks
+whenever any are present. See <a href="../receipts/">Receipts</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--receipts-only</code></td>
+<td>Process receipts only; use with <code>--pipeline-only</code>.</td>
+</tr>
+<tr>
+<td><code>--no-receipts</code></td>
+<td>Process banks only and skip receipts.</td>
+</tr>
+<tr>
+<td><code>--receipt-issues-only</code></td>
+<td>With <code>--pipeline-only</code>: re-process only receipts that need attention (unreadable or not linked yet); banks are not re-run.</td>
+</tr>
+<tr>
+<td><code>--overwrite-receipts</code></td>
+<td>Re-categorize receipt items that were already categorized.</td>
+</tr>
+<tr>
+<td><code>--delete-receipt --receipt-id ID</code></td>
+<td>Remove one receipt's item breakdown and link, for example <code>target_20261206_0001</code>.</td>
+</tr>
+<tr>
+<td><code>--receipt-add-transaction --receipt-id ID --org BANK --account-type TYPE --account-number DIGITS [--description TEXT]</code></td>
+<td>Create the missing bank transaction for an unmatched receipt, link it, then rerun receipts. The dashboard offers this only in the Dev profile.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>finagent<span class="w"> </span>--pipeline-only<span class="w"> </span>--yes<span class="w"> </span>--receipts-only
+finagent<span class="w"> </span>--delete-receipt<span class="w"> </span>--receipt-id<span class="w"> </span>walmart_20261006_0001
+</code></pre></div>
 <h2 id="dashboard-only-date-view">Dashboard-only date view<a class="headerlink" href="#dashboard-only-date-view" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>finagent<span class="w"> </span>--dashboard-only<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--start-date<span class="w"> </span><span class="m">2026</span>-01-01<span class="w"> </span><span class="se">\</span>

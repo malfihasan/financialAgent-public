@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+These changes are in the online demo and will ship in the next app release.
+
+### Added
+
+- Budget heatmap: tiles sized by budget and coloured by the change in spending from the previous period.
+- Traditional budget view: a second net row after wishlist set-asides.
+- The online demo includes a read-only Budget page with a made-up budget.
+
+### Changed
+
+- The Heatmap option of Where Money Goes is removed.
+- Category icons under budget entries are removed.
+
 ## v1.3.7
 
 ### Added

@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -711,6 +764,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -719,6 +826,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -880,7 +1014,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1179,21 +1313,45 @@
 <h1 id="receipts-item-level-breakdown"><span class="twemoji finagent-page-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-receipt-text" viewBox="0 0 24 24"><path d="M13 16H8M14 8H8M16 12H8M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span> Receipts (item-level breakdown)<a class="headerlink" href="#receipts-item-level-breakdown" title="Permanent link">&para;</a></h1>
 <p class="finagent-ui-path"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-receipt-text" viewBox="0 0 24 24"><path d="M13 16H8M14 8H8M16 12H8M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span> <strong>In FinAgent:</strong> Import <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span> <strong>Receipts</strong></p>
 <p>Receipts let FinAgent split one bank transaction — for example a single Walmart
-charge — into the individual items you bought, each with its own category. The
+or Target charge — into the individual items you bought, each with its own category. The
 dashboard (Overview, Monthly, Budget, Categories, Transactions) then shows your
 spending by what you actually bought, not just by store.</p>
 <div class="admonition note">
 <p class="admonition-title">Supported stores</p>
-<p>Walmart <strong>Beta</strong> (in-store receipts and walmart.com order pages saved as PDF).
-Amazon is listed on the Import page as <em>coming soon</em>.</p>
+<p>Walmart <strong>Beta</strong> (in-store receipts and walmart.com order invoices saved as PDF or PNG).
+Amazon order invoices and receipts saved as PDF or PNG.
+Target order invoices saved as PDF or PNG; other Target layouts are reported
+as needing attention.</p>
 </div>
+<p>Amazon and Target PDFs are read across all pages. Text-based invoices are parsed locally;
+scanned pages and PNG screenshots use the local OCR engine. Original images are
+not modified.</p>
+<p>Walmart has two layouts, and FinAgent recognizes which one you imported:</p>
+<ul>
+<li><strong>Store receipt</strong> (till receipt, including the one shown on an order page):
+  read with OCR.</li>
+<li><strong>Online order invoice</strong> (walmart.com → order → <strong>Invoice</strong>, saved as PDF):
+  one line per product with <strong>Qty</strong> and price. Its text is read directly, so no
+  OCR is needed and full product names are kept, even when they wrap over
+  several lines. Items must add up to <strong>Subtotal</strong>, and savings, shipping, fees,
+  and tax to <strong>Total</strong>. The invoice prints one savings amount for the whole
+  order, so it is shared across items in proportion to their price.</li>
+</ul>
+<p>Each item is written to the same
+<code>receipt_items_master.csv</code> as Walmart items and is categorized/matched through
+the normal receipt pipeline. The original standalone Amazon download script
+remains available for retrieving invoices from an existing logged-in Chrome
+session. To process PDFs directly without using the dashboard, run
+<code>python recipt_testing/amazon_receipt_process.py &lt;PDF-or-folder&gt; -o amazon_history.csv</code>.
+It writes one row per item and marks reconciliation problems for review.</p>
 <h2 id="1-import-receipts">1. Import receipts<a class="headerlink" href="#1-import-receipts" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Open <strong>Import</strong> and scroll to <strong>Receipts</strong>, then choose <strong>Walmart</strong>.</li>
-<li>Pick one or many receipt PDFs. Duplicates (the exact same file) are skipped
+<li>Open <strong>Import</strong> and scroll to <strong>Receipts</strong>, then choose <strong>Walmart</strong>, <strong>Amazon</strong>, or <strong>Target</strong>.</li>
+<li>Pick one or many PDF or PNG receipts. Duplicates (the exact same file) are skipped
    and listed so you know nothing was added twice.</li>
-<li>Select <strong>Import</strong>. Files are filed in your statements folder under
-   <code>WALMART/</code> and renamed <code>walmart_&lt;import date&gt;_&lt;number&gt;.pdf</code>.</li>
+<li>Select <strong>Import</strong>. Files are filed in your statements folder under the
+   store's <code>WALMART/</code>, <code>AMAZON/</code>, or <code>TARGET/</code> folder and renamed with the store and import
+   date.</li>
 </ol>
 <p>The date in the file name is the day you <strong>imported</strong> the receipt — not the day
 you shopped. The real purchase date is read from the receipt itself during
@@ -1201,18 +1359,31 @@ processing. The number always increases and is never reused, even after you
 delete a receipt.</p>
 <h2 id="2-run">2. Run<a class="headerlink" href="#2-run" title="Permanent link">&para;</a></h2>
 <p>Select <strong>Run receipts</strong> in the receipt list (or <strong>Run processing</strong>; receipts are
-included automatically whenever any are imported). The run does this, in order:</p>
+included automatically whenever any are imported). The Import page's <strong>Run
+processing</strong> strip notes how many receipts are imported and that they are
+read, linked, and categorized in the same run. The run does this, in order:</p>
 <ol>
 <li>Bank statements are processed as usual (when you also imported statements).</li>
-<li><strong>Reading</strong> — each PDF is read with a local OCR engine. The result is cached,
-   so a receipt is only ever read once. The purchase date is the date and time
-   stamp printed at the bottom of the receipt (the last one wins); the date a
-   browser printed the page at the top is ignored. If no purchase date is found,
-   the receipt is reported as unreadable.</li>
+<li><strong>Reading</strong> — each PDF is read across every page, each PNG is read as one
+   image, and extracted rows are cached by file content.
+   Amazon's selectable invoice text is parsed directly; scanned Amazon pages
+   and Walmart store receipts use the local OCR engine. Amazon's invoice/order date
+   and order total are used, and items plus any printed tax/shipping are
+   preserved in the item CSV. Delivery-status lines such as "Delivered
+   March 4" or "Your package was left…" are never used as item names. Target invoices work the same way: selectable
+   text is parsed directly, scanned pages and PNGs use OCR, and the invoice
+   date and <strong>Invoice total</strong> are used. Each Target item's quantity row, item
+   subtotal, tax (labeled <strong>Item tax</strong> or <strong>Sales tax</strong>), and item total must
+   agree; item names may wrap across pages, and the leading Target item number
+   is removed from the name. If required receipt details cannot be read, the
+   receipt is reported for review.</li>
 <li><strong>Matching</strong> — the receipt is linked to the bank transaction with the <strong>same
    amount</strong> whose date is within <strong>±2 days</strong> of the purchase date. A bank
-   description that looks like the store (WAL-MART, WALMART.COM…) is preferred
-   but not required.</li>
+   description that looks like the store (WAL-MART, WALMART.COM, TARGET…) is preferred
+   but not required. Walmart charges online orders when they ship, so an order
+   invoice also matches a Walmart charge up to <strong>14 days</strong> after the order date.
+   An order charged in several parts has no single matching amount and stays
+   unlinked.</li>
 <li><strong>Categorizing</strong> — every item gets a category. Certain rules run first (for
    example Walmart marks food items with an <code>F</code>), then the language model
    handles what is left. Results are kept; later runs only categorize new items.</li>
@@ -1248,11 +1419,11 @@ there until fixed:</p>
 <tbody>
 <tr>
 <td>No purchase date / SUBTOTAL / TOTAL could be read</td>
-<td>Save the receipt again as a clear PDF and import it, or delete it.</td>
+<td>Save the receipt again as a clear PDF or PNG and import it, or delete it.</td>
 </tr>
 <tr>
 <td>No items could be read</td>
-<td>Make sure the PDF is the receipt itself and not a blank or cropped page.</td>
+<td>Make sure the PDF or PNG is the receipt itself and not a blank or cropped page.</td>
 </tr>
 <tr>
 <td>OCR engine not available</td>
@@ -1272,11 +1443,28 @@ there until fixed:</p>
 </tr>
 </tbody>
 </table>
+<p>Each receipt that needs attention (<strong>Needs attention</strong> or <strong>No transaction yet</strong>)
+has an <strong>Open receipt</strong> button next to its trash icon, which opens the original
+PDF or PNG in a new tab so you can see what went wrong.</p>
+<p>When any receipts need attention, the alert above the receipt list offers two
+actions:</p>
+<ul>
+<li><strong>Re-process these receipts only</strong> opens <a href="../processing/">Process</a>, which
+  highlights <strong>Receipts that need attention</strong>. Its <strong>Re-process … only</strong> button
+  re-reads and re-matches just those receipts — bank statements are not re-run,
+  and receipts that are already linked keep their records, items, and links.
+  Fix the cause first (for example, import the missing bank statement).</li>
+<li><strong>Drop all problem receipts…</strong> removes every receipt that needs attention
+  after two confirmations: the first lists the receipts, and the second reminds
+  you that you must import the receipt files again to use them later. Choose
+  <strong>No, keep them</strong> or <strong>Cancel — keep them</strong> to leave everything as is. Linked
+  receipts and bank transactions are never touched.</li>
+</ul>
 <p>In the <strong>Dev</strong> profile an unmatched receipt also offers <strong>Add as a new
 transaction</strong> — enter the bank, account type and last 4 digits and FinAgent
 creates the missing transaction and links it.</p>
 <h3 id="deleting-a-receipt">Deleting a receipt<a class="headerlink" href="#deleting-a-receipt" title="Permanent link">&para;</a></h3>
-<p>Select the trash icon on the receipt (or delete the PDF from the <code>WALMART</code>
+<p>Select the trash icon on the receipt (or delete its PDF/PNG from the store
 folder). Its item breakdown and link are removed on the spot or at the next run,
 and the transaction goes back to a single line.</p>
 <h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
@@ -1292,7 +1480,27 @@ and the transaction goes back to a single line.</p>
 <tr>
 <td><code>walmart_&lt;date&gt;_&lt;n&gt;.pdf</code></td>
 <td><code>&lt;statements&gt;/WALMART/</code></td>
-<td>Your imported receipts</td>
+<td>Your imported Walmart receipts</td>
+</tr>
+<tr>
+<td><code>amazon_&lt;date&gt;_&lt;n&gt;.pdf</code></td>
+<td><code>&lt;statements&gt;/AMAZON/</code></td>
+<td>Your imported Amazon receipts</td>
+</tr>
+<tr>
+<td><code>walmart_&lt;date&gt;_&lt;n&gt;.png</code></td>
+<td><code>&lt;statements&gt;/WALMART/</code></td>
+<td>Your imported Walmart screenshots</td>
+</tr>
+<tr>
+<td><code>amazon_&lt;date&gt;_&lt;n&gt;.png</code></td>
+<td><code>&lt;statements&gt;/AMAZON/</code></td>
+<td>Your imported Amazon screenshots</td>
+</tr>
+<tr>
+<td><code>target_&lt;date&gt;_&lt;n&gt;.pdf</code> / <code>.png</code></td>
+<td><code>&lt;statements&gt;/TARGET/</code></td>
+<td>Your imported Target invoices</td>
 </tr>
 <tr>
 <td><code>receipts_master.csv</code></td>
@@ -1315,8 +1523,10 @@ and the transaction goes back to a single line.</p>
 <div class="highlight"><pre><span></span><code>finagent --pipeline-only --yes                  # banks, then receipts if any were imported
 finagent --pipeline-only --yes --receipts-only  # receipts only
 finagent --pipeline-only --yes --no-receipts    # banks only
+finagent --pipeline-only --yes --receipt-issues-only  # only receipts that need attention
 finagent ... --overwrite-receipts               # re-categorize receipt items
 finagent --delete-receipt --receipt-id walmart_20261006_0001
+finagent --delete-receipt --receipt-id walmart_20261006_0001,walmart_20261006_0002
 </code></pre></div>
 
 

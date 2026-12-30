@@ -13,10 +13,10 @@
       
       
       
-        <link rel="prev" href="../processing/">
+        <link rel="prev" href="../monthly/">
       
       
-        <link rel="next" href="../budget/">
+        <link rel="next" href="../family/">
       
       
         
@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -578,6 +631,60 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -651,6 +758,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#filter-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filter the table
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#re-evaluate-transactions-in-the-next-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Re-evaluate transactions in the next run
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#split-a-transaction" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -672,10 +801,70 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#receipt-filter-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Receipt filter context
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-rule-while-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a rule while editing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjust-an-expense-with-its-refund" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjust an expense with its refund
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -830,7 +1019,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1040,6 +1229,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#filter-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filter the table
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#re-evaluate-transactions-in-the-next-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Re-evaluate transactions in the next run
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#split-a-transaction" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1055,6 +1266,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Storage and analytics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#receipt-filter-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Receipt filter context
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-rule-while-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a rule while editing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adjust-an-expense-with-its-refund" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adjust an expense with its refund
       </span>
     </span>
   </a>
@@ -1082,13 +1326,66 @@
 it to search and filter activity, correct a category, or divide one purchase
 across several categories.</p>
 <h2 id="review-and-edit">Review and edit<a class="headerlink" href="#review-and-edit" title="Permanent link">&para;</a></h2>
-<p>Search by description and use the month, institution, category, and
-categorization-stage filters to narrow the table. Selecting a new category
-marks that decision as <code>user_defined</code>, and normal processing runs preserve it.</p>
+<p>When the <a href="../family/">Family account</a> is on, each row also has a <strong>Family
+member</strong> column (change it with the picker on the row) and the filter bar gains
+an <strong>All members</strong> filter.</p>
+<p>Search by description and use the month selector and the filter bar to narrow
+the table. Selecting a new category marks that decision as <code>user_defined</code>, and
+normal processing runs preserve it.</p>
+<h2 id="filter-the-table">Filter the table<a class="headerlink" href="#filter-the-table" title="Permanent link">&para;</a></h2>
+<p>Every filter except the sort order is a <strong>multi-select</strong> pill: <strong>categories</strong>,
+<strong>types</strong> (expense, refund adjusted, income, transfer), <strong>budget scope</strong>
+(tracked in budget / not in budget), <strong>how categorized</strong>, <strong>accounts</strong>, and —
+with the Family account on — <strong>members</strong>. Sorting stays a single choice because
+rows can only follow one order.</p>
+<ul>
+<li>Values chosen inside one pill are combined with <strong>OR</strong> (for example
+  <em>Groceries</em> or <em>Restaurants</em>). Different pills narrow the list together
+  (<strong>AND</strong>), so <em>Groceries + Restaurants</em> and <em>Chase credit card</em> shows only
+  those categories on that card.</li>
+<li>A pill starts at <strong>All …</strong>. Untick a value to exclude it (the pill then reads
+  <em>All except …</em>), select <strong>Only</strong> on a row to keep just that value, or use
+  <strong>Select all</strong> to switch between everything and nothing. Long lists have a
+  search box; while searching, <strong>Select all matches</strong> applies to the matching
+  values only.</li>
+<li>The <strong>×</strong> on an active pill resets that filter; <strong>Clear</strong> resets every filter
+  and the sort order. Changing the month or toggling <strong>All Data</strong> resets the
+  category, type, stage, and account filters.</li>
+</ul>
 <p>The authoritative imported row remains in
 <code>dashboard_data/master_transactions.csv</code>. FinAgent identifies it with a stable
 transaction ID derived from its institution, account, date, description, and
 amount.</p>
+<h2 id="re-evaluate-transactions-in-the-next-run">Re-evaluate transactions in the next run<a class="headerlink" href="#re-evaluate-transactions-in-the-next-run" title="Permanent link">&para;</a></h2>
+<p>Use this when categories should be decided again — for example after you change
+rules or configure an AI engine.</p>
+<ol>
+<li>Select the <strong>Table settings</strong> gear in the top-right corner of the table and
+   turn on <strong>Show "Re-evaluate" column</strong>. The setting is remembered in this
+   browser; the gear shows how many transactions are marked.</li>
+<li>Tick <strong>Re-evaluate</strong> on individual rows, or use the checkbox in the column
+   header to mark (or unmark) <strong>every transaction shown by the current filters</strong>
+   — in the selected month, or across everything when <strong>All Data</strong> is on. The
+   header checkbox shows a partial state when only some shown rows are marked.</li>
+<li>Open <strong>Process</strong>, select <strong>Review and run</strong>, and choose how the marked
+   transactions are re-evaluated:<ul>
+<li><strong>All engines</strong> — Rules, then the Location Engine, then the AI Engine.</li>
+<li><strong>Location + AI</strong> — skip the rules.</li>
+<li><strong>AI engine only</strong> — ask the AI Engine directly.</li>
+<li><strong>Not this run</strong> — keep them marked for later.</li>
+</ul>
+</li>
+</ol>
+<p>Marks are saved immediately in <code>dashboard_data/reevaluate_transactions.json</code>,
+so they survive reloads and are included in recovery exports and imports. The
+chosen engines re-decide each marked transaction from its description and write
+the new category and stage into <code>master_transactions.csv</code>, regardless of the
+run's date range. Cached Location Engine and AI Engine answers are bypassed for
+these rows. A transaction keeps its current category when no engine finds one.
+Marks are cleared after the run; rows that needed the AI Engine stay marked when
+it was unavailable, so a later run can retry. Receipt-itemized, split, and
+refund-adjusted transactions cannot be marked — edit their items, split, or
+refund link instead.</p>
 <h2 id="split-a-transaction">Split a transaction<a class="headerlink" href="#split-a-transaction" title="Permanent link">&para;</a></h2>
 <p>Use the branch button on a transaction row to open <strong>Split transaction</strong>.</p>
 <ol>
@@ -1122,6 +1419,52 @@ overwrite removes all existing splits before recalculation. See
 transaction here. Budget-versus-actual totals then use those allocations
 automatically.</p>
 </div>
+<h2 id="receipt-filter-context">Receipt filter context<a class="headerlink" href="#receipt-filter-context" title="Permanent link">&para;</a></h2>
+<p>Category, stage, budget, and flow filters match individual receipt items.
+The complete receipt stays expanded for context. Items outside the selected
+filters use neutral category tags and an <strong>Outside selected filters</strong> label;
+only matching items contribute to the filtered income and spending totals.</p>
+<h2 id="create-a-rule-while-editing">Create a rule while editing<a class="headerlink" href="#create-a-rule-while-editing" title="Permanent link">&para;</a></h2>
+<p>Choose a category, then select <strong>Create a rule from this category?</strong>. Highlight
+the reusable part of the description, or type that same portion in <strong>Matching
+phrase</strong> (at least three characters). Matching ignores case and repeated spaces
+and applies only to entries with the same debit/credit sign.</p>
+<p>By default, only the selected entry changes now, and the rule joins the normal
+user-rule priority order for future processing. Earlier rules still win.
+Optionally select <strong>Review matching loaded entries to apply this rule</strong> to
+show matches once a category and phrase are selected. If you select the option
+first, choose a category and phrase, then select <strong>Review matching entries</strong>.
+Review matches across the full loaded
+history, including manual categories, and approve individual entries or use
+<strong>Select all</strong> or <strong>Reject all others</strong>. The list shows 20 entries per page.
+The entry being edited is always saved. Only approved matches receive the new
+category; rejected matches retain their current categories and are marked as
+manual decisions so normal reprocessing preserves them. Deliberately
+overwriting manual categories can change them later. If the matching data
+changes during review, refresh the list before saving.</p>
+<p>This option creates an explicit override rule ahead of earlier rules for future
+processing. Refund-adjusted entries and manual splits are protected from this
+bulk edit. Receipt-item edits apply to matching receipt items; transaction edits
+apply to unsplit bank entries. The rule is visible in <strong>Configuration -&gt; Rule
+Engine</strong> with its computed priority and selected phrase.</p>
+<h2 id="adjust-an-expense-with-its-refund">Adjust an expense with its refund<a class="headerlink" href="#adjust-an-expense-with-its-refund" title="Permanent link">&para;</a></h2>
+<p>In the category editor, select <strong>Adjust this expense with a return?</strong> (or
+<strong>Link this refund to an expense?</strong> on a credit). Choose the actual counterpart
+from exact-cent, opposite-sign matches in the complete loaded history. An
+expense must occur on or before its refund. Transfers, already-adjusted entries,
+and manually split transactions are not candidates.</p>
+<p>After confirmation, the expense is labeled <strong>Refunded item</strong> and the credit
+<strong>Item refund</strong>. Both remain visible in Transactions, but neither contributes
+to income, spending, category totals, budget actuals, or recurring-series
+calculations, even when the entries are in different months or years. For a
+receipt-item return, only that item's allocated amount is excluded; other items
+still count. Original amounts and bank balances are unchanged.</p>
+<p>Refund links are stored in <code>dashboard_data/refund_adjustments.json</code> and survive
+reloads and reprocessing. Open either entry's editor and select <strong>Remove refund
+adjustment for both entries</strong> to restore normal calculations. If either source
+row disappears or changes amount, FinAgent displays a review warning instead of
+excluding an unmatched entry. Partial refunds require an allocation-level
+workflow and are not automatically linked.</p>
 
 
 

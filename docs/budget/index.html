@@ -13,7 +13,7 @@
       
       
       
-        <link rel="prev" href="../transactions/">
+        <link rel="prev" href="../family/">
       
       
         <link rel="next" href="../location-engine/">
@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -581,6 +634,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -589,6 +696,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -678,6 +812,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#visual-traditional-and-heatmap-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Visual, Traditional, and Heatmap views
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fixed-recurring" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -689,10 +834,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wishlist-piggy-bank" class="md-nav__link">
+  <a href="#essential-and-optional" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Wishlist / Piggy Bank
+        Essential and Optional
       </span>
     </span>
   </a>
@@ -700,10 +845,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#progress-meaning" class="md-nav__link">
+  <a href="#recurring-event-calendar" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Progress meaning
+        Recurring Event Calendar
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emergency-fund" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Emergency Fund
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wishlist-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wishlist goals
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-saved-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What "saved" means
       </span>
     </span>
   </a>
@@ -841,7 +1019,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1051,6 +1229,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#visual-traditional-and-heatmap-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Visual, Traditional, and Heatmap views
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fixed-recurring" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1062,10 +1251,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wishlist-piggy-bank" class="md-nav__link">
+  <a href="#essential-and-optional" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Wishlist / Piggy Bank
+        Essential and Optional
       </span>
     </span>
   </a>
@@ -1073,10 +1262,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#progress-meaning" class="md-nav__link">
+  <a href="#recurring-event-calendar" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Progress meaning
+        Recurring Event Calendar
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#emergency-fund" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Emergency Fund
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wishlist-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wishlist goals
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-saved-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What "saved" means
       </span>
     </span>
   </a>
@@ -1102,7 +1324,7 @@
 <p class="finagent-ui-path"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span> <strong>In FinAgent:</strong> Primary navigation -&gt; <strong>Budget</strong></p>
 <p>Budget compares a monthly plan with transaction history. It separates income,
 <strong>Fixed / Recurring</strong> costs, variable costs, yearly costs, savings strategies,
-and Wishlist / Piggy Bank goals.</p>
+and wishlist goals, and it tracks your emergency fund and goal money in <strong>Safety Net &amp; Goals</strong>.</p>
 <h2 id="create-and-archive-a-budget">Create and archive a budget<a class="headerlink" href="#create-and-archive-a-budget" title="Permanent link">&para;</a></h2>
 <p>Start with the sample budget, choose its effective month, and export it before
 saving persistent edits. FinAgent stores the current plan as local CSV files in
@@ -1112,12 +1334,112 @@ existing archive requires explicit approval.</p>
 spending. Actuals include <a href="../transactions/">transaction split</a> allocations, so
 a mixed purchase can contribute to several mapped categories without changing
 the authoritative transaction row.</p>
+<h2 id="visual-traditional-and-heatmap-views">Visual, Traditional, and Heatmap views<a class="headerlink" href="#visual-traditional-and-heatmap-views" title="Permanent link">&para;</a></h2>
+<p>The switch above <strong>Budget vs Actual</strong> changes how the expense plan is shown. The
+choice is remembered in your browser.</p>
+<ul>
+<li><strong>Visual</strong> lists every entry with progress bars and is where you edit. Hover
+  an entry's name to read its note.</li>
+<li><strong>Traditional</strong> is a read-only spreadsheet. <strong>Net (income − expenses)</strong> comes
+  before the Wishlist group, and <strong>Net after wishlist set-aside</strong> below it also
+  subtracts the wishlist amounts.</li>
+<li><strong>Heatmap</strong> draws one tile per expense entry. The tile size is the budget
+  amount; the colour shows how spending changed from the previous period: green
+  for less, red for more, grey for no change, with a stronger colour for a
+  bigger change. <strong>New</strong> means nothing was spent in the earlier period. Point at
+  or focus a tile for the amounts; click to keep the card open. Entries too
+  small to label are left out and counted below the chart.</li>
+</ul>
+<p>The monthly heatmap compares the latest complete month with the month before
+it. The yearly heatmap compares the last 12 months with the 12 months before
+them, and stays grey until that much history exists.</p>
 <h2 id="fixed-recurring">Fixed / Recurring<a class="headerlink" href="#fixed-recurring" title="Permanent link">&para;</a></h2>
 <p>Use <strong>Fixed / Recurring</strong> for expected monthly commitments such as rent,
 utilities, insurance, and subscriptions. Existing CSV data continues to use
 the internal <code>fixed</code> category; the dashboard label is clearer without changing
 the file format.</p>
-<h2 id="wishlist-piggy-bank">Wishlist / Piggy Bank<a class="headerlink" href="#wishlist-piggy-bank" title="Permanent link">&para;</a></h2>
+<h2 id="essential-and-optional">Essential and Optional<a class="headerlink" href="#essential-and-optional" title="Permanent link">&para;</a></h2>
+<p>Every expense row shows a second tag under its type: <strong>Essential</strong> (needed to
+keep the household running, such as housing, utilities, insurance, and basic
+food) or <strong>Optional</strong> (spending you could pause in an emergency, such as dining
+out or entertainment).</p>
+<ul>
+<li><strong>Defaults:</strong> Fixed / Recurring and Yearly entries start as Essential; Variable
+  entries start as Optional.</li>
+<li><strong>Change it:</strong> use <strong>Essential?</strong> in the edit form or the Add Expense form.</li>
+<li><strong>Storage:</strong> the tag is saved in the <code>essential</code> column of <code>budget_monthly.csv</code>
+  and <code>budget_year.csv</code>. A blank cell means "use the default", so older budget
+  files keep working; the column is added the first time you save or add an
+  entry in that file.</li>
+<li><strong>Where it is used:</strong> Essential entries feed the emergency-fund coverage lines
+  (see <a href="#emergency-fund">Emergency Fund</a>).</li>
+</ul>
+<h2 id="recurring-event-calendar">Recurring Event Calendar<a class="headerlink" href="#recurring-event-calendar" title="Permanent link">&para;</a></h2>
+<p>The calendar shows bills and deposits that repeated at least 3 times on a
+consistent biweekly or monthly schedule. Groceries and general shopping are
+always excluded.</p>
+<ul>
+<li><strong>Solid vs dashed:</strong> a solid entry was seen in your imported transactions; a
+  dashed entry is a prediction that has not been seen (yet). A ring marks a
+  predicted entry that is expected by now.</li>
+<li><strong>Zoom:</strong> click a day (or press Enter/Space on it) to see every entry for that
+  day with its full name, status, category, and amount.</li>
+<li><strong>List:</strong> <strong>Show all entries as a list</strong> shows the whole month as a table.</li>
+<li><strong>Remove:</strong> choose <strong>Remove</strong> on an entry, then <strong>This month only</strong> or <strong>Stop
+  showing this series</strong>. Hidden series are listed under <strong>Hidden series</strong> with a
+  <strong>Restore</strong> button.</li>
+<li><strong>Add recurring entry:</strong> add your own entry (name, Income or Expense, amount,
+  day of month). It repeats every month on that day from the current month until
+  you remove it, and is marked with 📌.</li>
+<li><strong>Storage:</strong> removals and your own entries are saved in
+  <code>recurring_overrides.json</code> in your statements folder, which is included in
+  recovery archives.</li>
+<li><strong>Monthly page:</strong> <strong>Recurring in</strong> <em>(month)</em> shows what FinAgent expected that
+  month, learned only from the months before it, so the first months of your
+  history may be empty. Solid entries were found in that month's transactions;
+  dashed entries were predicted but not found.</li>
+</ul>
+<p>Predicted recurrences are a probability estimate based on past occurrences, not
+a guarantee.</p>
+<h2 id="emergency-fund">Emergency Fund<a class="headerlink" href="#emergency-fund" title="Permanent link">&para;</a></h2>
+<p>The emergency fund lives in <strong>Safety Net &amp; Goals</strong>, a collapsed section below
+<strong>Net Summary</strong> in both the Monthly and Yearly views. <strong>Emergency fund</strong> comes
+first, above <strong>Wishlist goals</strong>. Designate accounts from the three-dot menu on an
+Import account card (see <a href="../import/#emergency-fund-accounts">Import</a>); until then
+the sub-section explains how to start. Compact alerts above the section show any
+shortfall, each with a <strong>Review</strong> button that opens it.</p>
+<p>For each account set a <strong>minimum</strong> (USD). The account's whole balance counts
+toward its minimum (for brokerage accounts, the whole market value); a negative
+balance counts as $0. For example, an account holding $10,000 with a $12,000
+minimum has a $2,000 shortfall.</p>
+<p>Each account card shows the account name with the last four characters of its
+account number (Merrill, Robinhood, and Coinbase have no account number, so their cards
+show only the name; crypto is never eligible), plus the latest balance, minimum, and observation date. A
+card opens automatically only while its minimum still needs to be set;
+otherwise use its arrow button to change the minimum or remove the account.</p>
+<ul>
+<li><strong>Health policy:</strong> by default every account must meet its own minimum. Switch to
+  <em>Pooled total meets combined minimum</em> to let surplus in one account cover
+  another's shortfall; individual shortfalls stay visible. The choice is saved.</li>
+<li><strong>Monthly chart:</strong> bars use each month's lowest observed balance. Green shows
+  the surplus above the dashed minimum line; red shows only the gap to the minimum
+  (money not held). Months without observations carry the previous balance and are
+  marked carried; unknown months are never shown as zero. The combined chart sums
+  each account's monthly low, a conservative figure because lows may fall on
+  different dates.</li>
+<li><strong>Health card:</strong> uses the latest recorded balance, with date and stale/partial
+  data flags. Brokerage values are market values, not guaranteed withdrawable cash.</li>
+<li><strong>Scope:</strong> settings are live and apply to all history shown, regardless of budget
+  period or archive. They are saved in <code>emergency_fund.json</code> in your statements
+  folder, which is included in recovery archives.</li>
+<li><strong>Essential coverage:</strong> choose <strong>Cover essentials for</strong> 1-6 or 12 months. The
+  "All selected accounts" chart then shows three dashed lines: essential fixed
+  (including yearly ÷ 12), essential variable, and the essential total, each
+  multiplied by the months you chose. An <strong>Essential coverage</strong> card compares the
+  total with your available balance. These lines are a guide; minimums still
+  decide health. The choice is saved in <code>emergency_fund.json</code>.</li>
+</ul>
+<h2 id="wishlist-goals">Wishlist goals<a class="headerlink" href="#wishlist-goals" title="Permanent link">&para;</a></h2>
 <p>Wishlist goals reserve part of the monthly plan for a future purchase or
 milestone. Each goal requires:</p>
 <ul>
@@ -1126,34 +1448,47 @@ milestone. Each goal requires:</p>
 <li>A monthly allocation greater than zero.</li>
 <li>A valid start date and target date, with the target on or after the start.</li>
 </ul>
-<p>The monthly allocation is included in planned expenses and reduces budgeted
-net savings. Goals are stored in <code>budget_wishlist.csv</code> and remain part of each
-archived budget.</p>
+<p>Optional settings: <strong>Priority</strong> (High, Medium, or Low), <strong>Linked account</strong> (a
+checking, savings, or brokerage account), and <strong>Already saved</strong> (money saved
+before you started tracking).</p>
 <p>Create, edit, or delete goals in the <strong>Wishlist</strong> group of the <strong>Budget vs
-Actual</strong> table, immediately after <strong>Income and Other Debits</strong>. Each row uses
-<strong>Wishlist</strong> for its Type and Group, displays its monthly allocation under
-<strong>Budget</strong>, leaves spent columns empty, and shows accumulated planned
-contributions under <strong>Balance</strong>. <strong>Total Wishlist Expense</strong> summarizes the
-monthly allocation and planned balance for all goals. Wishlist allocations
-remain included in the table's <strong>Net (Income - Expenses)</strong> calculation.</p>
-<p>Selecting <strong>Add Wishlist</strong> opens the new-goal row and moves it into view. Once
-you enter a goal amount, start date, and target date, the editor previews the
-monthly budget needed to reach the goal. This estimate counts both the start
-and target months and does not replace the monthly allocation you choose.</p>
-<h2 id="progress-meaning">Progress meaning<a class="headerlink" href="#progress-meaning" title="Permanent link">&para;</a></h2>
-<p>Wishlist progress is <strong>planned contribution progress</strong>, not a bank-balance or
-transfer tracker. For the budget's effective month, FinAgent multiplies the
-monthly allocation by the number of months from the start month through the
-effective month, inclusive. Progress is zero before the start month.</p>
-<p>The read-only <strong>Wishlist / Piggy Bank Details</strong> card below <strong>Net Summary</strong> shows
-goal totals, dates, planned saved, remaining amount, target-date pacing, and
-any amount planned above the goal. A goal is fulfilled when planned
-contributions reach its goal amount. Saving a goal does not create or modify a
-transaction.</p>
+Actual</strong> table. Selecting <strong>Add Wishlist</strong> opens the new-goal row; once you enter
+a goal amount and dates, it previews the monthly budget needed to reach the goal.</p>
+<ul>
+<li><strong>Monthly entries:</strong> in <strong>Safety Net &amp; Goals → Wishlist goals</strong>, open a goal
+  and record one amount per month (past, current, or future). Future months count
+  as <em>planned ahead</em> until that month arrives. <strong>Use planned amount</strong> fills in the
+  monthly allocation, and saving 0 removes a month.</li>
+<li><strong>Budget vs Actual columns:</strong> <strong>Budget</strong> is the monthly allocation, <strong>Spent</strong> is
+  the entry for the comparison month, <strong>Balance</strong> is budget − spent (like expense
+  rows), and the last column is the amount saved so far. When the current month
+  differs from the comparison month, a <em>This month</em> line shows the current
+  month's entry.</li>
+<li><strong>Net rows:</strong> <strong>Net (Income - Expenses)</strong> no longer subtracts wishlist money. A
+  separate <strong>Net after wishlist set-aside</strong> row right below it subtracts the
+  wishlist budget and entries so you can see what is left.</li>
+<li><strong>Funded status:</strong> for each linked account, its emergency minimum is covered
+  first, then goals in priority order (then start date). A goal is Funded,
+  Partly funded, or Not funded depending on how much of its saved money the
+  account balance still covers.</li>
+<li><strong>Mark purchased / Reopen:</strong> the green <strong>Mark purchased</strong> button retires a goal.
+  Purchased goals turn grey, move to the bottom of the panel and the table, and
+  leave the totals. <strong>Reopen</strong> makes a goal active again.</li>
+<li><strong>Health chart:</strong> shows each month's available balance against what is
+  required (emergency minimum plus wishlist money saved), for all linked
+  accounts or one account.</li>
+<li><strong>Storage:</strong> goals are saved in <code>budget_wishlist.csv</code> and monthly entries in
+  <code>budget_wishlist_entries.csv</code> in the budget folder. Both are archived with each
+  budget and included in recovery archives.</li>
+</ul>
+<h2 id="what-saved-means">What "saved" means<a class="headerlink" href="#what-saved-means" title="Permanent link">&para;</a></h2>
+<p>"Saved" is what you recorded (Already saved plus monthly entries up to this
+month), not a bank transfer. Bank balances only decide the funded status.
+Wishlist entries never create or change transactions.</p>
 <div class="admonition tip">
 <p class="admonition-title">Keep actual purchases accurate</p>
 <p>When one purchase funds more than one purpose, split it on
-<a href="../transactions/">Transactions</a>. Use Wishlist for the plan leading up to a
+<a href="../transactions/">Transactions</a>. Use wishlist goals for the plan leading up to a
 purchase, not to recategorize the purchase itself.</p>
 </div>
 

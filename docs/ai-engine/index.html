@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -581,6 +634,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -589,6 +696,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -827,6 +961,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#openai-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OpenAI API
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#none-deterministic-processing" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -969,7 +1114,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1274,6 +1419,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#openai-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        OpenAI API
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#none-deterministic-processing" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1398,6 +1554,13 @@ choices.</p>
 <td>Add billing and create an API key</td>
 </tr>
 <tr>
+<td>OpenAI</td>
+<td>OpenAI API</td>
+<td>Required</td>
+<td>Paid API usage</td>
+<td>Create an API key</td>
+</tr>
+<tr>
 <td>None</td>
 <td>Disabled</td>
 <td>No</td>
@@ -1409,6 +1572,8 @@ choices.</p>
 <p>Choose <strong>Ollama</strong> when privacy and offline processing matter most. Choose
 <strong>OpenRouter</strong> for hosted models with a complimentary starting option. Choose
 <strong>Claude</strong> when you prefer Anthropic's models and accept paid API usage. Choose
+<strong>OpenAI</strong> to use OpenAI models with an API key and account billing. An active
+ChatGPT subscription does not include API usage. Choose
 <strong>None</strong> for deterministic Rules and optional Location Engine only.</p>
 <h2 id="ollama-local-and-private">Ollama: local and private<a class="headerlink" href="#ollama-local-and-private" title="Permanent link">&para;</a></h2>
 <p>Ollama runs models on your computer, so transaction descriptions do not leave
@@ -1559,6 +1724,36 @@ billing page remains authoritative.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="openai-api">OpenAI API<a class="headerlink" href="#openai-api" title="Permanent link">&para;</a></h2>
+<p>OpenAI API access is billed separately from ChatGPT subscriptions. A key with
+API access and billing enabled is required.</p>
+<ol>
+<li>Create a key at <a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a>.</li>
+<li>In <strong>Settings -&gt; AI Engine for Categorization</strong>, choose <strong>OpenAI</strong>.</li>
+<li>Enter the key and choose a model, then save and select <strong>Test OpenAI key</strong>.</li>
+</ol>
+<p>The default is <code>gpt-5.4</code>. The model field also accepts other model IDs enabled
+for the key. Suggested choices are <code>gpt-5.2</code>, <code>gpt-5.1</code>, <code>gpt-5</code>, <code>gpt-4.1</code>,
+<code>gpt-4o</code>, <code>o1</code>, and <code>o3</code>. OpenAI reasoning models use their API-default
+temperature; the shared temperature setting applies to other selected models.</p>
+<p>The terminal preflight helper supports configuration-only and live tests. The
+live test sends one short prompt and prints the model response or API error:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/test_openai_local.py<span class="w"> </span>--config-only
+python<span class="w"> </span>scripts/test_openai_local.py
+</code></pre></div>
+<p>On macOS, enter a key invisibly at the prompt instead of putting it in shell
+history:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-s<span class="w"> </span><span class="s2">"OPENAI_API_KEY?Paste OpenAI API key: "</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'\n'</span>
+<span class="nb">export</span><span class="w"> </span>OPENAI_API_KEY
+<span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_MODEL_NAME</span><span class="o">=</span>gpt-5.4
+conda<span class="w"> </span>run<span class="w"> </span>-n<span class="w"> </span>myenv<span class="w"> </span>python<span class="w"> </span>scripts/test_openai_local.py
+<span class="nb">unset</span><span class="w"> </span>OPENAI_API_KEY<span class="w"> </span>OPENAI_MODEL_NAME
+</code></pre></div>
+<p>The request may use an eligible organization's free daily token allowance when
+data sharing is enabled and the request remains within that allowance.
+Otherwise, OpenAI may bill it; the helper reports API errors such as an empty
+credit balance. See OpenAI's <a href="https://help.openai.com/en/articles/10306912-sharing-feedback-evals-and-api-data-with-openai">API data-sharing information</a>.</p>
 <h2 id="none-deterministic-processing">None: deterministic processing<a class="headerlink" href="#none-deterministic-processing" title="Permanent link">&para;</a></h2>
 <p>Choose <strong>None - rules and location only</strong> when no AI provider should run. No AI
 software, model download, key, internet connection, or token billing is needed.

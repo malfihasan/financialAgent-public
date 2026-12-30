@@ -16,7 +16,7 @@
         <link rel="prev" href="../receipts/">
       
       
-        <link rel="next" href="../transactions/">
+        <link rel="next" href="../overview/">
       
       
         
@@ -66,6 +66,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -134,7 +173,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -724,6 +777,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#6a-re-evaluate-marked-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6a. Re-evaluate marked transactions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#7-publish-dashboard-data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -788,6 +852,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../transactions/" class="md-nav__link">
         
   
@@ -796,6 +914,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -957,7 +1102,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1267,6 +1412,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#6a-re-evaluate-marked-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6a. Re-evaluate marked transactions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#7-publish-dashboard-data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1348,16 +1504,33 @@ transaction master.</p>
 <h2 id="run-from-the-dashboard">Run from the dashboard<a class="headerlink" href="#run-from-the-dashboard" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Review <strong>Run defaults</strong>. These show the active Location Engine and AI Engine.</li>
-<li>Leave the date fields blank to process all available statement data, or
-   choose an inclusive <strong>From</strong> and <strong>To</strong> range.</li>
-<li>Review the merge protection options.</li>
-<li>Select <strong>Run processing</strong>.</li>
+<li>The displayed data range automatically fills the inclusive <strong>From</strong> and
+   <strong>To</strong> fields. Change it, or clear both fields to process all available
+   statement data. On a first run without a known range, fields remain blank.</li>
+<li>Select <strong>Review and run</strong> to review merge protection and run options.</li>
+<li><strong>Run asset management</strong> is on by default. Turn it off to keep existing
+   statement balance checkpoints unchanged while processing transactions and
+   receipts normally. When transactions are
+   <a href="../transactions/#re-evaluate-transactions-in-the-next-run">marked for re-evaluation</a>,
+   choose <strong>All engines</strong>, <strong>Location + AI</strong>, <strong>AI engine only</strong>, or
+   <strong>Not this run</strong>. If you have Robinhood stocks,
+   <a href="../assets/#live-stock-prices">Use live stock prices</a> pulls their closing price
+   for the end of your date range (needs internet). Select <strong>Start processing</strong>.</li>
 <li>Watch overall progress and the location/model sub-progress bars. Expand the
    run log for detailed output.</li>
-<li>When the run completes, return to Overview or Transactions to review it.</li>
+<li>When the run completes successfully, the dashboard reloads itself once so
+   every page shows the new numbers. You stay on the page you were viewing.
+   Failed runs do not reload, so the log stays visible.</li>
 </ol>
+<p>When imported receipts need attention (unreadable, or no matching bank
+transaction yet), a <strong>Receipts that need attention</strong> panel lists them. Its
+<strong>Re-process … only</strong> button re-runs just those receipts without re-running
+bank statements; linked receipts are left unchanged. <strong>Review or drop them on
+Import</strong> opens the receipt list, where each problem receipt can be opened or
+removed (see <a href="../receipts/#when-something-goes-wrong">Receipts</a>).</p>
 <p>The date picker is not limited to the range from a previous run. A selected
-range controls the run and dashboard view without deleting older rows from the
+range controls the run and dashboard view, including
+<a href="../assets/#dates-shown">Net worth</a>, without deleting older rows from the
 persistent transaction master.</p>
 <h2 id="merge-protection">Merge protection<a class="headerlink" href="#merge-protection" title="Permanent link">&para;</a></h2>
 <p>FinAgent carries existing categorized rows into a normal refresh. Before a run,
@@ -1399,12 +1572,19 @@ OpenRouter and Claude use their APIs. Results record the provider, for example
 <p>FinAgent compares the new output with the dashboard's persistent master and
 preserves prior manual, model, and location decisions according to the run's
 merge choices. Carried rows may use the <code>merge</code> stage.</p>
+<h3 id="6a-re-evaluate-marked-transactions">6a. Re-evaluate marked transactions<a class="headerlink" href="#6a-re-evaluate-marked-transactions" title="Permanent link">&para;</a></h3>
+<p>When you chose a re-evaluation option, transactions marked on the Transactions
+page are re-categorized by the selected engines after the merge, directly in
+the dashboard master and independent of the run's date range. The run log
+reports how many changed, were confirmed, or kept their category.</p>
 <h3 id="7-publish-dashboard-data">7. Publish dashboard data<a class="headerlink" href="#7-publish-dashboard-data" title="Permanent link">&para;</a></h3>
 <p>The latest authoritative transactions are merged into
 <code>dashboard_data/master_transactions.csv</code>. Dashboard summaries are calculated
 from that master, the separate <code>transaction_splits.csv</code> metadata, and the
-selected inclusive view range. Refresh the browser if a completed run is not
-immediately visible.</p>
+selected inclusive view range. After a successful run started from the
+dashboard, each open dashboard tab reloads once automatically. Runs started
+from the terminal are not detected; use the refresh button in the top bar
+to load their results.</p>
 <h2 id="categorization-stages-in-the-dashboard">Categorization stages in the dashboard<a class="headerlink" href="#categorization-stages-in-the-dashboard" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1459,8 +1639,22 @@ estimated USD cost; Anthropic billing remains authoritative.</p>
 <p>Advanced organization filters, cache maintenance, non-interactive runs, and
 master-data maintenance are documented in
 <a href="../terminal/">Running from the Terminal</a>.</p>
-<p>To refresh only Bank of America balance checkpoints without a full run, use
-the <strong>Run asset management</strong> button on the <a href="../assets/">Asset Management</a> page.</p>
+<p>To refresh only Bank of America balance checkpoints without a full run,
+open <strong>Net worth</strong> after Transactions in the main navigation, expand
+<strong>Refresh Bank of America balance checkpoints</strong>, and select <strong>Run asset
+management</strong>. See <a href="../assets/">Net worth &amp; assets</a>.</p>
+<p>Fidelity Positions CSV imports are different: they supply dated balance
+snapshots directly, without transaction categorization or a processing run.
+Choose them under <strong>Investments &amp; crypto</strong> on <a href="../import/">Import</a>; the
+bank-checkpoint refresh control does not reprocess Fidelity exports. Merrill
+statement and holdings imports, Robinhood statements and activity, and Coinbase crypto
+statements behave the same way: they appear on Net worth immediately and need
+no processing run.</p>
+<p>If the <a href="../family/">Family account</a> is on, processing keeps each transaction's
+family member (the <code>family_user</code> column) and gives new transactions the member
+assigned to their bank account, or the first member.</p>
+<p>The terminal equivalent for skipping balance refresh is
+<code>finagent --pipeline-only --yes --no-asset-management</code>.</p>
 
 
 

@@ -64,6 +64,45 @@
 
     
     
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get("theme");
+        if (theme !== "dark" && theme !== "light") return;
+        var palettes = [
+          
+          {
+            media: "(prefers-color-scheme: light)",
+            scheme: "default",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+          {
+            media: "(prefers-color-scheme: dark)",
+            scheme: "slate",
+            primary: "deep-orange",
+            accent: "deep-orange"
+          },
+          
+        ];
+        var wanted = theme === "dark" ? "slate" : "default";
+        for (var index = 0; index < palettes.length; index++) {
+          if (palettes[index].scheme === wanted) {
+            __md_set("__palette", { index: index, color: palettes[index] });
+            break;
+          }
+        }
+        params.delete("theme");
+        var query = params.toString();
+        history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      } catch (error) {
+        /* keep the docs' own theme */
+      }
+    })();
+  </script>
+
   </head>
   
   
@@ -132,7 +171,21 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
     
   
 </form>
@@ -646,6 +699,60 @@
   
   
     <li class="md-nav__item">
+      <a href="./overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview page
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./monthly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Monthly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./transactions/" class="md-nav__link">
         
   
@@ -654,6 +761,33 @@
     
   
   Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./family/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Family
 
     
   </span>
@@ -815,7 +949,7 @@
   <span class="md-ellipsis">
     
   
-  Asset Management
+  Net worth & assets
 
     
   </span>
@@ -1066,27 +1200,50 @@ results stay in folders you control.</p>
   account labels, dates, and where each file goes.</li>
 <li><strong>Want to understand a run?</strong> <a href="processing/">Process</a> walks through every
   stage and the controls that protect existing categories.</li>
+<li><strong>Reading the results?</strong> <a href="overview/">Overview</a> explains the home page's
+  numbers and charts; <a href="monthly/">Monthly</a> shows one month at a time.</li>
 <li><strong>Reviewing or splitting purchases?</strong> <a href="transactions/">Transactions</a>
   explains category edits, split allocation, and analytics behavior.</li>
 <li><strong>Planning recurring costs or goals?</strong> <a href="budget/">Budget</a> covers budget
-  sections, Wishlist / Piggy Bank goals, and planned progress.</li>
-<li><strong>Tracking account balances over time?</strong> <a href="assets/">Asset Management</a></li>
-<li><strong>Want each item on a Walmart receipt categorized?</strong> <a href="receipts/">Receipts</a>
-  covers statement-anchored balance checkpoints and refreshing them on their
-  own.</li>
+  sections, Essential/Optional tags, the recurring calendar, and <strong>Safety Net &amp;
+  Goals</strong> (emergency fund and wishlist goals).</li>
+<li><strong>Tracking cash, investments, and retirement balances?</strong> <a href="assets/">Net worth &amp; assets</a>
+  covers on/off-budget classification, Fidelity, Merrill and Robinhood balances, the Crypto section
+  for Coinbase, and balance-history curves.</li>
+<li><strong>Tracking who spends what in the family?</strong> <a href="family/">Family</a> explains the
+  optional family account, member assignments, and the Family page.</li>
+<li><strong>Want each item on a receipt categorized?</strong> <a href="receipts/">Receipts</a>
+  covers importing Walmart, Amazon, and Target receipts and categorizing
+  item-level purchases.</li>
 <li><strong>Choosing lookup or AI options?</strong> Begin with <a href="settings/">Settings</a>, then
   use the focused <a href="location-engine/">Location Engine</a> and
   <a href="ai-engine/">AI Engine</a> guides.</li>
 </ul>
 <h2 id="the-everyday-flow">The everyday flow<a class="headerlink" href="#the-everyday-flow" title="Permanent link">&para;</a></h2>
+<p><strong>Where Money Goes</strong> on Overview and Monthly offers bars, a table,
+and side-by-side spending rings for spending groups and detailed categories.
+Both rings use the same spending totals as the other views and show income
+as a separate comparison, rather than mixing income into spending percentages.
+Cash withdrawals are disclosed below every chart as money moved out of the
+account; they remain excluded from spending and income to avoid double counting.</p>
+<p>The Overview banner starts compact. Use the small arrow in its bottom-right
+corner to show the full-size picture, and the up arrow to shrink it again; your
+browser remembers the choice. In <strong>Accounts</strong>, money coming into a credit card
+is labeled <strong>Payments &amp; credits</strong> rather than income, because it is a card
+payment or a statement credit (such as a return). It shows up there when the
+matching bank-side payment isn't in your imported statements.</p>
 <ol>
 <li>Configure FinAgent in <strong>Settings</strong>.</li>
 <li>Add one or more bank statements in <strong>Import</strong>.</li>
 <li>Start the workflow from <strong>Process</strong>.</li>
-<li>Explore <strong>Overview</strong>, <strong>Monthly</strong>, <a href="transactions/">Transactions</a>, and
-  <a href="budget/">Budget</a>.</li>
+<li>Explore <a href="overview/">Overview</a>, <a href="monthly/">Monthly</a>,
+  <a href="transactions/">Transactions</a>, and <a href="budget/">Budget</a>.</li>
 <li>Correct a transaction or add a Rule when a merchant needs a better match.</li>
 </ol>
+<p>For investments, choose a source under <strong>Investments &amp; crypto</strong> on Import; the steps are the same as for a bank.
+Fidelity Positions CSV, Merrill, Robinhood activity, and Coinbase crypto balances appear immediately on <strong>Net worth</strong> (after
+Transactions in the main navigation), without running Process. FinAgent asks if a file needs a date or would
+replace an earlier import. Net worth covers the dates of your last processing run.</p>
 <p>The <strong>How to Use</strong> section in the navigation contains a page for each step and
 feature. For profiles, command-line runs, and maintenance tools, open
 <strong>Advanced Use</strong>.</p>

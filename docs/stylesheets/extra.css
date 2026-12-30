@@ -18,3 +18,17 @@
   color: var(--md-accent-fg-color);
   flex: 0 0 auto;
 }
+/* Dark theme: match the dashboard's warm near-black + ember palette. */
+[data-md-color-scheme="slate"] {
+  --md-hue: 30;
+  --md-default-bg-color: hsl(30 12% 6%);
+  --md-default-fg-color: hsla(40 25% 92% / 0.87);
+  --md-default-fg-color--light: hsla(38 10% 62% / 1);
+  --md-default-fg-color--lighter: hsla(38 10% 62% / 0.45);
+  --md-default-fg-color--lightest: hsla(38 10% 62% / 0.14);
+  --md-code-bg-color: hsl(32 12% 9%);
+  --md-typeset-a-color: hsl(26 100% 64%);
+  --md-primary-fg-color: hsl(22 100% 55%);
+  --md-primary-fg-color--dark: hsl(20 80% 42%);
+  --md-accent-fg-color: hsl(26 100% 64%);
+}
